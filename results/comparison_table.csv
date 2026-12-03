@@ -1,0 +1,5 @@
+Dataset,Config,Final Acc (%),Best Acc (%),Acc Std (last 20),Energy (kWh),Carbon (gCO2),CAAPKWH,Num Runs,Deferrals,Relocations
+cifar10,(a) FedAvg (Baseline),68.78 ± 4.69,75.82,5.81,0.0224 ± 0.0016,3.6 ± 0.2,23.1598 ± 2.5209,3,,
+cifar10,(b) FedZero,71.69 ± 4.21,78.36,4.93,0.0367 ± 0.0028,5.7 ± 0.4,14.8970 ± 0.4810,3,,
+cifar10,(c) CAMA Only,28.22 ± 12.01,43.69,4.75,0.0320 ± 0.0081,5.9 ± 1.1,6.1683 ± 1.6936,3,,
+cifar10,(e_algo) CarbonSched (No K8s),26.73 ± 0.00,27.45,2.52,0.0008 ± 0.0000,0.1 ± 0.0,282.6043 ± 0.0000,1,0.0,0.0

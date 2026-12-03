@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: fl-config
+  namespace: cama-fl
+  labels:
+    app.kubernetes.io/part-of: carbonsched-fl
+data:
+  # ── FL Hyperparameters ──
+  NUM_CLIENTS: "10"
+  CLIENTS_PER_ROUND: "1"
+  NUM_ROUNDS: "100"
+  LOCAL_EPOCHS: "5"
+  LEARNING_RATE: "0.01"
+  BATCH_SIZE: "64"
+  DIRICHLET_ALPHA: "0.5"
+
+  # ── Carbon Thresholds ──
+  CI_HIGH_THRESHOLD: "400"
+  CI_LOW_THRESHOLD: "200"
+  CARBON_SOURCE: "synthetic"
+
+  # ── CarbonSched-FL Weights ──
+  W_CARBON: "0.5"
+  W_DATA: "0.3"
+  W_STALENESS: "0.2"

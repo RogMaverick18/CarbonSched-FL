@@ -1,0 +1,33 @@
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingWebhookConfiguration
+metadata:
+  name: carbon-scheduler-webhook
+  labels:
+    app.kubernetes.io/part-of: carbonsched-fl
+webhooks:
+  - name: carbon-scheduler.cama-fl.svc.cluster.local
+    admissionReviewVersions: ["v1"]
+    sideEffects: None
+    failurePolicy: Ignore  # Don't block pods if webhook fails
+    reinvocationPolicy: Never
+    timeoutSeconds: 10
+    namespaceSelector:
+      matchLabels:
+        purpose: federated-learning
+    rules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE"]
+        resources: ["pods"]
+        scope: "Namespaced"
+    objectSelector:
+      matchLabels:
+        app: fl-client  # Only intercept FL client pods
+    clientConfig:
+      service:
+        name: carbon-scheduler
+        namespace: cama-fl
+        path: /mutate
+        port: 443
+      # caBundle will be injected by the deployment script
+      # after generating self-signed TLS certificates

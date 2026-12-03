@@ -1,0 +1,57 @@
+# Client Job Template — parameterized with env vars
+# Created dynamically by the experiment runner each round.
+#
+# Placeholders (replaced at runtime):
+#   ${CLIENT_ID}    — unique client identifier
+#   ${ROUND_NUM}    — current FL round number
+#   ${WIDTH_RATIO}  — model width ratio (from energy signal)
+#   ${CARBON_REGION} — assigned carbon region label
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: fl-client-${CLIENT_ID}-round-${ROUND_NUM}
+  namespace: cama-fl
+  labels:
+    app: fl-client
+    client-id: "${CLIENT_ID}"
+    round: "${ROUND_NUM}"
+    app.kubernetes.io/part-of: carbonsched-fl
+spec:
+  backoffLimit: 1
+  ttlSecondsAfterFinished: 120
+  template:
+    metadata:
+      labels:
+        app: fl-client
+        client-id: "${CLIENT_ID}"
+        round: "${ROUND_NUM}"
+        carbon-region: "${CARBON_REGION}"
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: fl-client
+          image: carbonsched-fl:latest
+          imagePullPolicy: Never
+          env:
+            - name: FL_ROLE
+              value: "client"
+            - name: CLIENT_ID
+              value: "${CLIENT_ID}"
+            - name: ROUND_NUM
+              value: "${ROUND_NUM}"
+            - name: WIDTH_RATIO
+              value: "${WIDTH_RATIO}"
+            - name: SERVER_ADDRESS
+              value: "fl-server.cama-fl.svc.cluster.local:50051"
+            - name: DATASET
+              value: "cifar10"
+          envFrom:
+            - configMapRef:
+                name: fl-config
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "512Mi"
+            limits:
+              cpu: "1000m"
+              memory: "1Gi"

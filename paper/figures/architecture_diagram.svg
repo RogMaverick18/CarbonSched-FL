@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 815" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-2%" y="-3%" width="104%" height="108%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1320" height="815" fill="#ffffff" />
+
+  <!-- ================= SECTION 1: GLOBAL SENSING & SELECTION ================= -->
+
+  <!-- Box 1A: Sensing & Ingestion (Amber/Yellow) (x=30, y=20, w=605, h=165) -->
+  <rect x="30" y="20" width="605" height="165" rx="10" fill="#fefce8" stroke="#eab308" stroke-width="2.2" filter="url(#shadow)" />
+  <text x="332.5" y="52" text-anchor="middle" font-size="26" fill="#a16207" font-weight="bold">Multi-Signal Sensing &amp; Ingestion</text>
+  <text x="332.5" y="82" text-anchor="middle" font-size="22.5" fill="#000000">Carbon Intensity CI(r, t),  e<tspan dy="4" font-size="16">i</tspan><tspan dy="-4"> = 1 - CI</tspan><tspan dy="4" font-size="16">norm</tspan><tspan dy="-4"></tspan></text>
+  <text x="332.5" y="109" text-anchor="middle" font-size="22.5" fill="#000000">Data Novelty via JSD: D(i) = JSD(p<tspan dy="4" font-size="16">i</tspan><tspan dy="-4"> ∥ p</tspan><tspan dy="4" font-size="16">global</tspan><tspan dy="-4">)</tspan></text>
+  <text x="332.5" y="136" text-anchor="middle" font-size="22.5" fill="#000000">Client Staleness: S(i, t) = min(1.0, Δt<tspan dy="4" font-size="16">i</tspan><tspan dy="-4"> / N)</tspan></text>
+  <rect x="45" y="147" width="575" height="26" rx="4" fill="#fef9c3" stroke="#fde047" stroke-width="1.0" />
+  <text x="332.5" y="165" text-anchor="middle" font-size="17.5" fill="#854d0e" font-weight="bold">Input: Real-Time Grid, JSD &amp; Staleness Signals</text>
+
+  <!-- Box 1B: Utility Engine (Blue) (x=685, y=20, w=605, h=165) -->
+  <rect x="685" y="20" width="605" height="165" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.2" filter="url(#shadow)" />
+  <text x="987.5" y="52" text-anchor="middle" font-size="26" fill="#1d4ed8" font-weight="bold">Multi-Signal Utility Engine</text>
+  <text x="987.5" y="82" text-anchor="middle" font-size="22.5" fill="#000000">Scoring: U(i, t) = 0.35 C + 0.25 D + 0.40 S</text>
+  <text x="987.5" y="109" text-anchor="middle" font-size="22.5" fill="#000000">Top-K Selection: Rank Descending by U(i, t)</text>
+  <text x="987.5" y="136" text-anchor="middle" font-size="22.5" fill="#000000">Linear Anti-Starvation (Fairness J = 0.99)</text>
+  <rect x="700" y="147" width="575" height="26" rx="4" fill="#dbeafe" stroke="#bfdbfe" stroke-width="1.0" />
+  <text x="987.5" y="165" text-anchor="middle" font-size="17.5" fill="#1e40af" font-weight="bold">Output: Candidate Set S<tspan dy="3" font-size="13">t</tspan><tspan dy="-3"> (Top-K Clients)</tspan></text>
+
+  <!-- Arrow 1A -> 1B -->
+  <line x1="635" y1="102" x2="675" y2="102" stroke="#1e293b" stroke-width="3.2" />
+  <polygon points="675,94 685,102 675,110" fill="#1e293b" />
+
+  <!-- ================= SECTION 2: KUBERNETES ADMISSION CONTROL ================= -->
+
+  <!-- Container Box Section 2 (Violet / Indigo) (x=30, y=215, w=1260, h=170) -->
+  <rect x="30" y="215" width="1260" height="170" rx="12" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2.2" filter="url(#shadow)" />
+  <text x="660" y="240" text-anchor="middle" font-size="26" fill="#5b21b6" font-weight="bold">Kubernetes Cloud-Native Mutating Admission Webhook</text>
+
+  <!-- Sub-box 2A: Temporal Deferral & Relocation Gate (x=50, y=252, w=595, h=121) -->
+  <rect x="50" y="252" width="595" height="121" rx="8" fill="#ffffff" stroke="#8b5cf6" stroke-width="1.8" />
+  <text x="347.5" y="278" text-anchor="middle" font-size="23.5" fill="#6d28d9" font-weight="bold">Temporal Deferral &amp; Relocation Gate</text>
+  <text x="347.5" y="304" text-anchor="middle" font-size="21.5" fill="#000000">Temporal Gate: Defer if min<tspan dy="4" font-size="15">r</tspan><tspan dy="-4"> CI</tspan><tspan dy="4" font-size="15">norm</tspan><tspan dy="-4"> &gt; 0.60</tspan></text>
+  <text x="347.5" y="328" text-anchor="middle" font-size="21.5" fill="#000000">Relocation Patch: Inject nodeSelector: clean</text>
+  <rect x="65" y="342" width="565" height="24" rx="4" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.2" />
+  <text x="347.5" y="359" text-anchor="middle" font-size="17" fill="#5b21b6" font-weight="bold">Action: Relocate to Clean Node (w = 1.00)</text>
+
+  <!-- Sub-box 2B: Spatial Slicing & Admission (x=675, y=252, w=595, h=121) -->
+  <rect x="675" y="252" width="595" height="121" rx="8" fill="#ffffff" stroke="#7c3aed" stroke-width="1.8" />
+  <text x="972.5" y="278" text-anchor="middle" font-size="23.5" fill="#5b21b6" font-weight="bold">Local Node Scheduling &amp; Width Slicing</text>
+  <text x="972.5" y="304" text-anchor="middle" font-size="21.5" fill="#000000">Mutating Webhook: Intercept Pod CREATE</text>
+  <text x="972.5" y="328" text-anchor="middle" font-size="21.5" fill="#000000">Dirty Region: Sliced Width w ∈ {0.25..0.75}</text>
+  <rect x="690" y="342" width="565" height="24" rx="4" fill="#ede9fe" stroke="#c4b5fd" stroke-width="1.2" />
+  <text x="972.5" y="359" text-anchor="middle" font-size="17" fill="#4c1d95" font-weight="bold">Action: Elastic Width Slicing (w &lt; 1.00)</text>
+
+  <!-- Arrow 1A -> Section 2 Container Downward -->
+  <line x1="332.5" y1="185" x2="332.5" y2="205" stroke="#1e293b" stroke-width="3.2" />
+  <polygon points="324.5,205 332.5,215 340.5,205" fill="#1e293b" />
+
+  <!-- Arrow 1B -> Section 2 Container Downward -->
+  <line x1="987.5" y1="185" x2="987.5" y2="205" stroke="#1e293b" stroke-width="3.2" />
+  <polygon points="979.5,205 987.5,215 995.5,205" fill="#1e293b" />
+
+  <!-- Arrow 2A -> 2B Horizontal -->
+  <line x1="645" y1="312" x2="665" y2="312" stroke="#1e293b" stroke-width="2.8" />
+  <polygon points="665,305 675,312 665,319" fill="#1e293b" />
+
+  <!-- ================= SECTION 3: CLUSTER EXECUTION & SBN ================= -->
+
+  <!-- Card 3A: Clean Node (The ONLY Green card!) (x=30, y=415, w=400, h=170) -->
+  <rect x="30" y="415" width="400" height="170" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="2.2" filter="url(#shadow)" />
+  <text x="230" y="443" text-anchor="middle" font-size="24.5" fill="#15803d" font-weight="bold">Clean Worker Node</text>
+  <text x="230" y="473" text-anchor="middle" font-size="22" fill="#000000">Clean Region (e<tspan dy="4" font-size="16">i</tspan><tspan dy="-4"> ≥ 0.68)</tspan></text>
+  <text x="230" y="499" text-anchor="middle" font-size="22" fill="#000000">Full Model Width (w = 1.00)</text>
+  <text x="230" y="525" text-anchor="middle" font-size="22" fill="#000000">Direct Relocation Target</text>
+  <rect x="42" y="546" width="376" height="26" rx="4" fill="#dcfce7" stroke="#bbf7d0" stroke-width="1.0" />
+  <text x="230" y="564" text-anchor="middle" font-size="17" fill="#166534" font-weight="bold">Execution: 100% Full Capacity</text>
+
+  <!-- Card 3B: Switchable BatchNorm (Rose) (x=460, y=415, w=400, h=170) -->
+  <rect x="460" y="415" width="400" height="170" rx="10" fill="#fff1f2" stroke="#e11d48" stroke-width="2.2" filter="url(#shadow)" />
+  <text x="660" y="443" text-anchor="middle" font-size="24.5" fill="#be123c" font-weight="bold">Switchable BatchNorm</text>
+  <text x="660" y="473" text-anchor="middle" font-size="22" fill="#000000">Dedicated Scales (γ<tspan dy="4" font-size="16">w</tspan><tspan dy="-4">, β</tspan><tspan dy="4" font-size="16">w</tspan><tspan dy="-4">)</tspan></text>
+  <text x="660" y="499" text-anchor="middle" font-size="22" fill="#000000">Private Statistics (μ<tspan dy="4" font-size="16">w</tspan><tspan dy="-4">, σ</tspan><tspan dy="4" font-size="16">w</tspan><tspan dy="-9" font-size="15">2</tspan><tspan dy="5">)</tspan></text>
+  <text x="660" y="525" text-anchor="middle" font-size="22" fill="#000000">Zero Inter-Width Covariate Drift</text>
+  <rect x="472" y="546" width="376" height="26" rx="4" fill="#ffe4e6" stroke="#fecdd3" stroke-width="1.0" />
+  <text x="660" y="564" text-anchor="middle" font-size="17" fill="#9f1239" font-weight="bold">Defense: Parameter Isolation</text>
+
+  <!-- Card 3C: Constrained Node (Orange) (x=890, y=415, w=400, h=170) -->
+  <rect x="890" y="415" width="400" height="170" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="2.2" filter="url(#shadow)" />
+  <text x="1090" y="443" text-anchor="middle" font-size="24.5" fill="#c2410c" font-weight="bold">Constrained Node</text>
+  <text x="1090" y="473" text-anchor="middle" font-size="22" fill="#000000">Dirty Region (e<tspan dy="4" font-size="16">i</tspan><tspan dy="-4"> &lt; 0.68)</tspan></text>
+  <text x="1090" y="499" text-anchor="middle" font-size="22" fill="#000000">Ordered Dropout (w &lt; 1.00)</text>
+  <text x="1090" y="525" text-anchor="middle" font-size="22" fill="#000000">Up to 75% Energy Reduction</text>
+  <rect x="902" y="546" width="376" height="26" rx="4" fill="#ffedd5" stroke="#fed7aa" stroke-width="1.0" />
+  <text x="1090" y="564" text-anchor="middle" font-size="17" fill="#9a3412" font-weight="bold">Execution: Elastic Slicing</text>
+
+  <!-- Downward Arrows Section 2 -> Section 3 -->
+  <line x1="230" y1="385" x2="230" y2="405" stroke="#1e293b" stroke-width="3.2" />
+  <polygon points="222,405 230,415 238,405" fill="#1e293b" />
+
+  <line x1="1090" y1="385" x2="1090" y2="405" stroke="#1e293b" stroke-width="3.2" />
+  <polygon points="1082,405 1090,415 1098,405" fill="#1e293b" />
+
+  <!-- Convergent Arrows to SBN -->
+  <line x1="430" y1="500" x2="450" y2="500" stroke="#1e293b" stroke-width="2.8" />
+  <polygon points="450,493 460,500 450,507" fill="#1e293b" />
+
+  <line x1="890" y1="500" x2="870" y2="500" stroke="#1e293b" stroke-width="2.8" />
+  <polygon points="870,493 860,500 870,507" fill="#1e293b" />
+
+  <!-- ================= SECTION 4: AGGREGATOR, TELEMETRY & FEEDBACK ================= -->
+
+  <!-- Container Box Section 4 (Slate/Grey) (x=30, y=615, w=1260, h=185) -->
+  <rect x="30" y="615" width="1260" height="185" rx="12" fill="#f8fafc" stroke="#475569" stroke-width="2.2" filter="url(#shadow)" />
+  <text x="660" y="638" text-anchor="middle" font-size="26" fill="#1e293b" font-weight="bold">Federated Aggregator, Hardware Telemetry &amp; Eco-Evaluation</text>
+
+  <!-- Sub-box 4A: Federated Aggregator & SBN Calibration (Grey Theme) (x=50, y=652, w=595, h=135) -->
+  <rect x="50" y="652" width="595" height="135" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.8" />
+  <text x="347.5" y="677" text-anchor="middle" font-size="23.5" fill="#0f172a" font-weight="bold">Federated Aggregator &amp; SBN Calibration</text>
+  <text x="347.5" y="702" text-anchor="middle" font-size="21" fill="#000000">Width-Aware Parameter Averaging (w<tspan dy="4" font-size="15">i</tspan><tspan dy="-4"> ≥ j)</tspan></text>
+  <text x="347.5" y="725" text-anchor="middle" font-size="21" fill="#000000">8-Minibatch Post-Round SBN Calibration</text>
+  <text x="347.5" y="748" text-anchor="middle" font-size="21" fill="#000000">Re-estimates (μ<tspan dy="4" font-size="15">w</tspan><tspan dy="-4">, σ</tspan><tspan dy="4" font-size="15">w</tspan><tspan dy="-9" font-size="14">2</tspan><tspan dy="5">) with Zero Backprop</tspan></text>
+  <rect x="65" y="756" width="565" height="23" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="347.5" y="772" text-anchor="middle" font-size="16.5" fill="#0f172a" font-weight="bold">Aggregation: Width-Aware Averaging &amp; SBN</text>
+
+  <!-- Sub-box 4B: Eco-Telemetry & Closed Loop (Grey Theme) (x=675, y=652, w=595, h=135) -->
+  <rect x="675" y="652" width="595" height="135" rx="8" fill="#ffffff" stroke="#475569" stroke-width="1.8" />
+  <text x="972.5" y="677" text-anchor="middle" font-size="23.5" fill="#0f172a" font-weight="bold">Hardware Telemetry &amp; Closed-Loop Control</text>
+  <text x="972.5" y="702" text-anchor="middle" font-size="21" fill="#000000">NVML &amp; CodeCarbon 15-s GPU Tracking</text>
+  <text x="972.5" y="725" text-anchor="middle" font-size="21" fill="#000000">Active Thermal Cooldown: T<tspan dy="4" font-size="15">GPU</tspan><tspan dy="-4"> &lt; 46°C</tspan></text>
+  <text x="972.5" y="748" text-anchor="middle" font-size="21" fill="#000000">Eco-Metric: CAAPKWH = A · (1 - CI<tspan dy="4" font-size="15">norm</tspan><tspan dy="-4">) / kWh</tspan></text>
+  <rect x="690" y="756" width="565" height="23" rx="4" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.2" />
+  <text x="972.5" y="772" text-anchor="middle" font-size="16.5" fill="#0f172a" font-weight="bold">Feedback: Model Broadcast &amp; Reset Δt<tspan dy="3" font-size="12">i</tspan><tspan dy="-3"> ← 0</tspan></text>
+
+  <!-- Downward Arrow Section 3 -> Section 4 -->
+  <line x1="660" y1="585" x2="660" y2="605" stroke="#1e293b" stroke-width="3.2" />
+  <polygon points="652,605 660,615 668,605" fill="#1e293b" />
+
+  <!-- Horizontal Arrow 4A -> 4B inside Section 4 -->
+  <line x1="645" y1="715" x2="665" y2="715" stroke="#1e293b" stroke-width="2.8" />
+  <polygon points="665,708 675,715 665,722" fill="#1e293b" />
+
+</svg>

@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: carbon-scheduler-sa
+  namespace: cama-fl
+  labels:
+    app.kubernetes.io/part-of: carbonsched-fl
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: carbon-scheduler-role
+  labels:
+    app.kubernetes.io/part-of: carbonsched-fl
+rules:
+  # Read node labels (for carbon-region)
+  - apiGroups: [""]
+    resources: ["nodes"]
+    verbs: ["get", "list", "watch"]
+  # Read/patch pods (for scheduling decisions)
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "list", "watch", "patch"]
+  # Read configmaps (for thresholds)
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "list", "watch"]
+  # Read jobs (for FL client lifecycle)
+  - apiGroups: ["batch"]
+    resources: ["jobs"]
+    verbs: ["get", "list", "watch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: carbon-scheduler-binding
+  labels:
+    app.kubernetes.io/part-of: carbonsched-fl
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: carbon-scheduler-role
+subjects:
+  - kind: ServiceAccount
+    name: carbon-scheduler-sa
+    namespace: cama-fl

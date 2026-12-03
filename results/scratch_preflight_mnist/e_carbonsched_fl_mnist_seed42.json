@@ -1,0 +1,74 @@
+{
+  "config": {
+    "name": "e_carbonsched_fl_mnist_seed42",
+    "algorithm": "carbonsched",
+    "dataset": "mnist",
+    "seed": 42,
+    "num_rounds": 1,
+    "num_clients": 10,
+    "clients_per_round": 2,
+    "alpha": 0.5,
+    "scheduler_policy": "carbon_aware"
+  },
+  "final_accuracy": 0.6867,
+  "final_loss": 1.014950263786316,
+  "best_accuracy": 0.71,
+  "accuracy_std": 0.0,
+  "round_results": [
+    {
+      "round": 0,
+      "accuracy": 0.71,
+      "loss": 0.8725378610610962,
+      "best_accuracy": 0.71,
+      "duration_s": 11.206719636917114,
+      "selected_clients": [
+        7,
+        9
+      ],
+      "num_updates": 2,
+      "width_ratios": [
+        1.0,
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 143.5,
+      "avg_carbon_intensity_norm": 0.22076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 1
+      }
+    }
+  ],
+  "energy": {
+    "experiment_name": "e_carbonsched_fl_mnist_seed42",
+    "config_name": "carbonsched",
+    "seed": 42,
+    "total_energy_kwh": 0.00010415560669369167,
+    "total_carbon_gco2": 0.014946329560544754,
+    "total_duration_s": 7.499203681945801,
+    "avg_carbon_intensity": 143.5,
+    "num_rounds_tracked": 1,
+    "caapkwh": 5137.484060790153
+  },
+  "energy_per_round": [
+    {
+      "round": 0,
+      "energy_kwh": 0.00010415560669369167,
+      "duration_s": 7.499203681945801,
+      "carbon_intensity_gco2_kwh": 143.5,
+      "carbon_emissions_gco2": 0.014946329560544754
+    }
+  ],
+  "subnet_accuracies": {
+    "0.25": 0.1135,
+    "0.5": 0.1135,
+    "0.75": 0.1147,
+    "1.0": 0.6739
+  },
+  "scheduling_stats": {
+    "deferrals": 0,
+    "relocations": 0,
+    "scheduled": 1
+  }
+}

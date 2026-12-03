@@ -1,0 +1,47 @@
+# ==============================================================
+# CarbonSched-FL: Carbon-Aware Scheduler Webhook Image
+# ==============================================================
+# Lightweight image for the mutating admission webhook.
+#
+# Usage:
+#   docker build -f docker/Dockerfile.scheduler -t carbonsched-scheduler:latest .
+# ==============================================================
+
+FROM python:3.11-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Scheduler-specific dependencies
+RUN pip install --no-cache-dir \
+    fastapi>=0.110.0 \
+    uvicorn[standard]>=0.27.0 \
+    requests>=2.31.0 \
+    loguru>=0.7.0 \
+    numpy>=1.24.0
+
+# Copy scheduler and carbon data code
+COPY scheduler/ ./scheduler/
+COPY carbon_data/ ./carbon_data/
+
+# ── Environment variables ──
+ENV CARBON_SOURCE=synthetic
+ENV CI_HIGH_THRESHOLD=400
+ENV CI_LOW_THRESHOLD=200
+ENV WEBHOOK_PORT=8443
+ENV TLS_CERT_FILE=/certs/tls.crt
+ENV TLS_KEY_FILE=/certs/tls.key
+
+# Expose webhook port
+EXPOSE 8443
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=5s --retries=3 \
+    CMD curl -f -k https://localhost:8443/healthz || exit 1
+
+CMD ["python", "-m", "scheduler.webhook_server"]

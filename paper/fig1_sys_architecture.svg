@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1350 670" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <filter id="shadow" x="-2%" y="-3%" width="104%" height="108%" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="1" dy="2" stdDeviation="2.5" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1350" height="670" fill="#ffffff" />
+
+  <!-- ================= ROW 1: SENSING & ADMISSION CONTROL ================= -->
+
+  <!-- BOX 1: Carbon Telemetry (x=25, y=20, w=380, h=175) -->
+  <rect x="25" y="20" width="380" height="175" rx="8" fill="#f0fdf4" stroke="#22c55e" stroke-width="2.2" filter="url(#shadow)" />
+  <text x="215" y="54" text-anchor="middle" font-size="28" fill="#15803d" font-weight="bold">Carbon Telemetry</text>
+  <text x="215" y="85" text-anchor="middle" font-size="24" fill="#111827">Regional Grid Intensity CI(r, t)</text>
+  <text x="215" y="113" text-anchor="middle" font-size="24" fill="#111827">UK Carbon API &amp; Diurnal Profiles</text>
+  <text x="215" y="140" text-anchor="middle" font-size="24" fill="#111827">Renewable Signal eᵢ = 1 - CI_norm</text>
+  <rect x="35" y="152" width="360" height="34" rx="4" fill="#dcfce7" />
+  <text x="215" y="175" text-anchor="middle" font-size="22" fill="#166534" font-weight="bold">Signal: Real-Time Grid Carbon</text>
+
+  <!-- BOX 2: Multi-Signal Utility Engine (x=485, y=20, w=380, h=175) -->
+  <rect x="485" y="20" width="380" height="175" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2.2" filter="url(#shadow)" />
+  <text x="675" y="54" text-anchor="middle" font-size="28" fill="#1d4ed8" font-weight="bold">Multi-Signal Utility</text>
+  <text x="675" y="85" text-anchor="middle" font-size="24" fill="#111827">Carbon Utility C(i, t) = 1 - CI_norm</text>
+  <text x="675" y="113" text-anchor="middle" font-size="24" fill="#111827">Data Novelty D(i) = JSD(pᵢ ∥ p_glob)</text>
+  <text x="675" y="140" text-anchor="middle" font-size="24" fill="#111827">Linear Anti-Starvation Staleness S(i)</text>
+  <rect x="495" y="152" width="360" height="34" rx="4" fill="#dbeafe" />
+  <text x="675" y="175" text-anchor="middle" font-size="22" fill="#1e40af" font-weight="bold">Output: Top-K Client Ranking (Uᵢ)</text>
+
+  <!-- BOX 3: K8s Admission Webhook (x=945, y=20, w=380, h=175) -->
+  <rect x="945" y="20" width="380" height="175" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="2.2" filter="url(#shadow)" />
+  <text x="1135" y="54" text-anchor="middle" font-size="28" fill="#a16207" font-weight="bold">K8s Admission Webhook</text>
+  <text x="1135" y="85" text-anchor="middle" font-size="24" fill="#111827">Temporal Gate: Peak CI &gt; 0.60 Defer</text>
+  <text x="1135" y="113" text-anchor="middle" font-size="24" fill="#111827">Spatial Relocation: Dirty → Clean Node</text>
+  <text x="1135" y="140" text-anchor="middle" font-size="24" fill="#111827">Inject nodeSelector &amp; Width Ratio w</text>
+  <rect x="955" y="152" width="360" height="34" rx="4" fill="#fef9c3" />
+  <text x="1135" y="175" text-anchor="middle" font-size="22" fill="#854d0e" font-weight="bold">Action: Mutated Pod Specification</text>
+
+  <!-- ================= ROW 2: CLUSTER EXECUTION & AGGREGATION ================= -->
+
+  <!-- BOX 6: Federated Aggregator (x=25, y=259, w=380, h=175) -->
+  <rect x="25" y="259" width="380" height="175" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="2.2" filter="url(#shadow)" />
+  <text x="215" y="293" text-anchor="middle" font-size="28" fill="#c2410c" font-weight="bold">Federated Aggregator</text>
+  <text x="215" y="324" text-anchor="middle" font-size="24" fill="#111827">Width-Isolated Parameter Averaging</text>
+  <text x="215" y="352" text-anchor="middle" font-size="24" fill="#111827">8-Minibatch Post-Round Calibration</text>
+  <text x="215" y="379" text-anchor="middle" font-size="24" fill="#111827">Global Broadcast to Distributed Nodes</text>
+  <rect x="35" y="391" width="360" height="34" rx="4" fill="#ffedd5" />
+  <text x="215" y="414" text-anchor="middle" font-size="22" fill="#9a3412" font-weight="bold">Model: Scale-Aligned Global Weights</text>
+
+  <!-- BOX 5: Switchable BatchNorm (x=485, y=259, w=380, h=175) -->
+  <rect x="485" y="259" width="380" height="175" rx="8" fill="#fdf2f8" stroke="#ec4899" stroke-width="2.2" filter="url(#shadow)" />
+  <text x="675" y="293" text-anchor="middle" font-size="28" fill="#be185d" font-weight="bold">Switchable BatchNorm</text>
+  <text x="675" y="324" text-anchor="middle" font-size="24" fill="#111827">Private Statistics per Width (μ_w, σ_w²)</text>
+  <text x="675" y="352" text-anchor="middle" font-size="24" fill="#111827">Dedicated Affine Scales (γ_w, β_w)</text>
+  <text x="675" y="379" text-anchor="middle" font-size="24" fill="#111827">Zero Inter-Width Covariate Drift</text>
+  <rect x="495" y="391" width="360" height="34" rx="4" fill="#fce7f3" />
+  <text x="675" y="414" text-anchor="middle" font-size="22" fill="#9d174d" font-weight="bold">Stabilization: Non-IID Stability</text>
+
+  <!-- BOX 4: Kubernetes Cluster Nodes (x=945, y=259, w=380, h=175) -->
+  <rect x="945" y="259" width="380" height="175" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2.2" filter="url(#shadow)" />
+  <text x="1135" y="293" text-anchor="middle" font-size="28" fill="#6d28d9" font-weight="bold">Kubernetes Cluster Nodes</text>
+  <text x="1135" y="324" text-anchor="middle" font-size="24" fill="#111827">Clean Node: Relocated Pods (w = 1.0)</text>
+  <text x="1135" y="352" text-anchor="middle" font-size="24" fill="#111827">Constrained Node: Sliced (w &lt; 1.0)</text>
+  <text x="1135" y="379" text-anchor="middle" font-size="24" fill="#111827">Ordered Dropout Architecture</text>
+  <rect x="955" y="391" width="360" height="34" rx="4" fill="#ede9fe" />
+  <text x="1135" y="414" text-anchor="middle" font-size="22" fill="#5b21b6" font-weight="bold">Execution: Elastic-Width Training</text>
+
+  <!-- ================= ROW 3: CLOSED-LOOP TELEMETRY & EVALUATION ================= -->
+
+  <!-- Container Box 7 (x=25, y=500, w=1300, h=145) -->
+  <rect x="25" y="500" width="1300" height="145" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="2.2" filter="url(#shadow)" />
+  <text x="675" y="530" text-anchor="middle" font-size="26" fill="#0f172a" font-weight="bold">Closed-Loop Telemetry &amp; Eco-Systems Evaluation</text>
+
+  <!-- Sub-box 1: Telemetry (x=45, y=542, w=300, h=92) -->
+  <rect x="45" y="542" width="300" height="92" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8" />
+  <text x="195" y="570" text-anchor="middle" font-size="24" fill="#0f172a" font-weight="bold">Hardware Telemetry</text>
+  <text x="195" y="598" text-anchor="middle" font-size="22" fill="#334155">CodeCarbon &amp; NVML</text>
+  <text x="195" y="623" text-anchor="middle" font-size="21" fill="#64748b">15-s Energy Tracking</text>
+
+  <!-- Sub-box 2: Thermal Cooldown (x=365, y=542, w=300, h=92) -->
+  <rect x="365" y="542" width="300" height="92" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8" />
+  <text x="515" y="570" text-anchor="middle" font-size="24" fill="#0f172a" font-weight="bold">Thermal Cooldown</text>
+  <text x="515" y="598" text-anchor="middle" font-size="22" fill="#334155">Active GPU Monitoring</text>
+  <text x="515" y="623" text-anchor="middle" font-size="21" fill="#64748b">Pause if T_GPU ≥ 46°C</text>
+
+  <!-- Sub-box 3: CAAPKWH Metric (x=685, y=542, w=300, h=92) -->
+  <rect x="685" y="542" width="300" height="92" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8" />
+  <text x="835" y="570" text-anchor="middle" font-size="24" fill="#0f172a" font-weight="bold">CAAPKWH Benchmark</text>
+  <text x="835" y="598" text-anchor="middle" font-size="22" fill="#334155">Acc · (1 - CI_norm) / kWh</text>
+  <text x="835" y="623" text-anchor="middle" font-size="21" fill="#64748b">Unified Eco-Efficiency</text>
+
+  <!-- Sub-box 4: Staleness Feedback (x=1005, y=542, w=300, h=92) -->
+  <rect x="1005" y="542" width="300" height="92" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.8" />
+  <text x="1155" y="570" text-anchor="middle" font-size="24" fill="#0f172a" font-weight="bold">Staleness Feedback</text>
+  <text x="1155" y="598" text-anchor="middle" font-size="22" fill="#334155">Counters Δtᵢ Monitored</text>
+  <text x="1155" y="623" text-anchor="middle" font-size="21" fill="#64748b">Fairness Guarantee J=0.99</text>
+
+  <!-- ================= SOLID BLACK CONNECTION ARROWS ================= -->
+  <g id="connections">
+    <!-- 1. Box 1 -> Box 2 (x=405 to x=485 at y=107) -->
+    <line x1="405" y1="107" x2="472" y2="107" stroke="#1e293b" stroke-width="3.5" />
+    <polygon points="472,98 484,107 472,116" fill="#1e293b" />
+
+    <!-- 2. Box 2 -> Box 3 (x=865 to x=945 at y=107) -->
+    <line x1="865" y1="107" x2="932" y2="107" stroke="#1e293b" stroke-width="3.5" />
+    <polygon points="932,98 944,107 932,116" fill="#1e293b" />
+
+    <!-- 3. Box 3 -> Box 4 Downward (x=1135, from y=195 to y=259) -->
+    <line x1="1135" y1="195" x2="1135" y2="247" stroke="#1e293b" stroke-width="3.5" />
+    <polygon points="1126,247 1135,259 1144,247" fill="#1e293b" />
+
+    <!-- 4. Box 4 -> Box 5 Leftward (x=945 to x=865 at y=346) -->
+    <line x1="945" y1="346" x2="878" y2="346" stroke="#1e293b" stroke-width="3.5" />
+    <polygon points="878,337 866,346 878,355" fill="#1e293b" />
+
+    <!-- 5. Box 5 -> Box 6 Leftward (x=485 to x=405 at y=346) -->
+    <line x1="485" y1="346" x2="418" y2="346" stroke="#1e293b" stroke-width="3.5" />
+    <polygon points="418,337 406,346 418,355" fill="#1e293b" />
+
+    <!-- 6. Box 6 -> Box 7 Downward (x=215, from y=434 to y=500) -->
+    <line x1="215" y1="434" x2="215" y2="488" stroke="#1e293b" stroke-width="3.5" />
+    <polygon points="206,488 215,500 224,488" fill="#1e293b" />
+
+    <!-- 7. Box 7 (Staleness Sub-box) -> Upward back to Box 2 (x=675, from y=500 to y=195) is too long,
+         instead: Upward arrow from Sub-box 4 directly to Box 2 or Server feedback -->
+  </g>
+
+</svg>

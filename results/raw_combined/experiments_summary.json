@@ -1,0 +1,41 @@
+{
+  "total_runs": 3,
+  "completed": 3,
+  "failed": 0,
+  "elapsed_seconds": 15804.153071641922,
+  "runs": [
+    {
+      "run_name": "e_carbonsched_fl_cifar10_seed42",
+      "config": "e_carbonsched_fl",
+      "dataset": "cifar10",
+      "seed": 42,
+      "final_accuracy": 0.7724,
+      "best_accuracy": 0.7791,
+      "total_energy_kwh": 0.04388683776159799,
+      "caapkwh": 13.38397848344553,
+      "status": "completed"
+    },
+    {
+      "run_name": "e_carbonsched_fl_cifar10_seed123",
+      "config": "e_carbonsched_fl",
+      "dataset": "cifar10",
+      "seed": 123,
+      "final_accuracy": 0.7582,
+      "best_accuracy": 0.7607,
+      "total_energy_kwh": 0.041831157606189724,
+      "caapkwh": 13.57069660998217,
+      "status": "completed"
+    },
+    {
+      "run_name": "e_carbonsched_fl_cifar10_seed456",
+      "config": "e_carbonsched_fl",
+      "dataset": "cifar10",
+      "seed": 456,
+      "final_accuracy": 0.7365,
+      "best_accuracy": 0.7421,
+      "total_energy_kwh": 0.022401860542487877,
+      "caapkwh": 24.086000792026528,
+      "status": "completed"
+    }
+  ]
+}

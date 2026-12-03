@@ -1,0 +1,15 @@
+__pycache__
+*.pyc
+*.pyo
+.git
+.gitignore
+*.md
+results/
+experiments/
+scripts/
+k8s_manifests/
+docker/
+.pytest_cache
+.venv
+venv
+*.egg-info

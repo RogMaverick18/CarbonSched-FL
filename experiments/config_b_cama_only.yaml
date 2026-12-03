@@ -1,0 +1,27 @@
+# Config (b): CAMA Only (no K8s orchestration)
+# Adaptive model sizing via ordered dropout, random client selection
+name: cama_only
+algorithm: cama
+scheduler_policy: none
+
+fl:
+  num_clients: 10
+  clients_per_round: 1
+  num_rounds: 100
+  alpha: 0.5
+
+training:
+  local_epochs: 2
+  learning_rate: 0.01
+  momentum: 0.9
+  weight_decay: 0.0001
+  batch_size: 64
+
+carbon:
+  source: synthetic
+  scheduler_policy: none
+
+notes: >
+  CAMA baseline: adaptive model-size selection based on renewable
+  energy signals. Width ratios [0.25, 0.5, 0.75, 1.0]. BN enabled.
+  Random client selection (no carbon-aware scheduling).

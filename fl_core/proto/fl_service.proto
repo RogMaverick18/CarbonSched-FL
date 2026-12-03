@@ -1,0 +1,43 @@
+syntax = "proto3";
+
+package fl_service;
+
+// FLServer Service Definition for CarbonSched-FL
+service FLServer {
+  // Client requests the global model for the current round
+  rpc GetGlobalModel (ModelRequest) returns (ModelResponse) {}
+
+  // Client sends back the trained sub-model parameters
+  rpc SendLocalUpdate (LocalUpdateRequest) returns (UpdateResponse) {}
+}
+
+message ModelRequest {
+  int32 client_id = 1;
+  int32 round_num = 2;
+  string dataset = 3;
+}
+
+message ModelResponse {
+  int32 round_num = 1;
+  // Serialised state_dict (could be bytes or chunked stream for large models)
+  bytes state_dict_bytes = 2;
+  // Optional metadata
+  string status = 3;
+}
+
+message LocalUpdateRequest {
+  int32 client_id = 1;
+  int32 round_num = 2;
+  float width_ratio = 3;
+  int32 num_samples = 4;
+  // Serialised state_dict of the trained sub-model
+  bytes state_dict_bytes = 5;
+  // Training metrics
+  float loss = 6;
+  float accuracy = 7;
+}
+
+message UpdateResponse {
+  string status = 1;
+  string message = 2;
+}

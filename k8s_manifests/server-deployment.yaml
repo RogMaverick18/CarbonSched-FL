@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fl-server
+  namespace: cama-fl
+  labels:
+    app: fl-server
+    app.kubernetes.io/part-of: carbonsched-fl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fl-server
+  template:
+    metadata:
+      labels:
+        app: fl-server
+    spec:
+      containers:
+        - name: fl-server
+          image: carbonsched-fl:latest
+          imagePullPolicy: Never  # Use local image (loaded into KinD)
+          ports:
+            - containerPort: 50051
+              name: grpc
+          env:
+            - name: FL_ROLE
+              value: "server"
+            - name: FL_ALGORITHM
+              valueFrom:
+                configMapKeyRef:
+                  name: fl-config
+                  key: FL_ALGORITHM
+                  optional: true
+            - name: DATASET
+              value: "cifar10"
+            - name: SEED
+              value: "42"
+            - name: NUM_ROUNDS
+              valueFrom:
+                configMapKeyRef:
+                  name: fl-config
+                  key: NUM_ROUNDS
+            - name: DATA_DIR
+              value: "/data"
+            - name: OUTPUT_DIR
+              value: "/results"
+          envFrom:
+            - configMapRef:
+                name: fl-config
+          resources:
+            requests:
+              cpu: "1000m"
+              memory: "2Gi"
+            limits:
+              cpu: "2000m"
+              memory: "4Gi"
+          volumeMounts:
+            - name: data-volume
+              mountPath: /data
+            - name: results-volume
+              mountPath: /results
+      volumes:
+        - name: data-volume
+          emptyDir:
+            sizeLimit: 2Gi
+        - name: results-volume
+          emptyDir:
+            sizeLimit: 500Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: fl-server
+  namespace: cama-fl
+  labels:
+    app: fl-server
+spec:
+  type: ClusterIP
+  selector:
+    app: fl-server
+  ports:
+    - port: 50051
+      targetPort: 50051
+      name: grpc

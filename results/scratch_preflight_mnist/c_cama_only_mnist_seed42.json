@@ -1,0 +1,64 @@
+{
+  "config": {
+    "name": "c_cama_only_mnist_seed42",
+    "algorithm": "cama",
+    "dataset": "mnist",
+    "seed": 42,
+    "num_rounds": 1,
+    "num_clients": 10,
+    "clients_per_round": 2,
+    "alpha": 0.5,
+    "scheduler_policy": "none"
+  },
+  "final_accuracy": 0.8377,
+  "final_loss": 0.49173698425292967,
+  "best_accuracy": 0.8519,
+  "accuracy_std": 0.0,
+  "round_results": [
+    {
+      "round": 0,
+      "accuracy": 0.8519,
+      "loss": 0.4550230635166168,
+      "best_accuracy": 0.8519,
+      "duration_s": 12.058167695999146,
+      "selected_clients": [
+        0,
+        1
+      ],
+      "num_updates": 2,
+      "width_ratios": [
+        1.0,
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 172.0,
+      "avg_carbon_intensity_norm": 0.26461538461538464
+    }
+  ],
+  "energy": {
+    "experiment_name": "c_cama_only_mnist_seed42",
+    "config_name": "cama",
+    "seed": 42,
+    "total_energy_kwh": 0.00011222677760654025,
+    "total_carbon_gco2": 0.019303005748324924,
+    "total_duration_s": 8.080327987670898,
+    "avg_carbon_intensity": 172.0,
+    "num_rounds_tracked": 1,
+    "caapkwh": 5489.168498336993
+  },
+  "energy_per_round": [
+    {
+      "round": 0,
+      "energy_kwh": 0.00011222677760654025,
+      "duration_s": 8.080327987670898,
+      "carbon_intensity_gco2_kwh": 172.0,
+      "carbon_emissions_gco2": 0.019303005748324924
+    }
+  ],
+  "subnet_accuracies": {
+    "0.25": 0.2122,
+    "0.5": 0.2742,
+    "0.75": 0.7119,
+    "1.0": 0.8291
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "regions": [
+    {
+      "id": 0,
+      "name": "Solar-Heavy",
+      "uk_dno_region": "South West England",
+      "uk_region_id": 13,
+      "base_ci_gco2_kwh": 120,
+      "renewable_mix": {
+        "solar": 0.45,
+        "wind": 0.10,
+        "hydro": 0.05,
+        "nuclear": 0.10,
+        "gas": 0.25,
+        "coal": 0.05
+      },
+      "description": "High solar penetration, CI drops significantly during daylight hours"
+    },
+    {
+      "id": 1,
+      "name": "Wind-Heavy",
+      "uk_dno_region": "North Scotland",
+      "uk_region_id": 1,
+      "base_ci_gco2_kwh": 100,
+      "renewable_mix": {
+        "solar": 0.05,
+        "wind": 0.60,
+        "hydro": 0.10,
+        "nuclear": 0.05,
+        "gas": 0.15,
+        "coal": 0.05
+      },
+      "description": "Dominated by wind energy, highly variable but generally clean"
+    },
+    {
+      "id": 2,
+      "name": "Mixed Renewables",
+      "uk_dno_region": "East Midlands",
+      "uk_region_id": 8,
+      "base_ci_gco2_kwh": 200,
+      "renewable_mix": {
+        "solar": 0.15,
+        "wind": 0.20,
+        "hydro": 0.02,
+        "nuclear": 0.15,
+        "gas": 0.38,
+        "coal": 0.10
+      },
+      "description": "Balanced energy mix with moderate carbon intensity"
+    },
+    {
+      "id": 3,
+      "name": "Gas-Heavy",
+      "uk_dno_region": "South East England",
+      "uk_region_id": 12,
+      "base_ci_gco2_kwh": 300,
+      "renewable_mix": {
+        "solar": 0.10,
+        "wind": 0.05,
+        "hydro": 0.01,
+        "nuclear": 0.10,
+        "gas": 0.60,
+        "coal": 0.14
+      },
+      "description": "Predominantly gas-powered, moderate-high carbon intensity"
+    },
+    {
+      "id": 4,
+      "name": "Coal-Heavy",
+      "uk_dno_region": "Yorkshire",
+      "uk_region_id": 10,
+      "base_ci_gco2_kwh": 400,
+      "renewable_mix": {
+        "solar": 0.05,
+        "wind": 0.08,
+        "hydro": 0.01,
+        "nuclear": 0.05,
+        "gas": 0.35,
+        "coal": 0.46
+      },
+      "description": "Legacy coal infrastructure, highest baseline carbon intensity"
+    }
+  ],
+  "normalisation": {
+    "max_ci_gco2_kwh": 650,
+    "min_ci_gco2_kwh": 20
+  }
+}

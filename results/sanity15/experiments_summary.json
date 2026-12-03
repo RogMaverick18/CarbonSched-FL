@@ -1,0 +1,19 @@
+{
+  "total_runs": 1,
+  "completed": 1,
+  "failed": 0,
+  "elapsed_seconds": 775.0937197208405,
+  "runs": [
+    {
+      "run_name": "a_fedavg_cifar10_seed42",
+      "config": "a_fedavg",
+      "dataset": "cifar10",
+      "seed": 42,
+      "final_accuracy": 0.426,
+      "best_accuracy": 0.524,
+      "total_energy_kwh": 0.00556131258507989,
+      "caapkwh": 55.62383587131071,
+      "status": "completed"
+    }
+  ]
+}

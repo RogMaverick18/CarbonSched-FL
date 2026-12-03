@@ -1,0 +1,40 @@
+# KinD Cluster Configuration
+# 1 control-plane + 3 workers, each labeled with a simulated carbon region
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: carbonsched-fl
+nodes:
+  - role: control-plane
+    kubeadmConfigPatches:
+      - |
+        kind: ClusterConfiguration
+        apiServer:
+          extraArgs:
+            enable-admission-plugins: MutatingAdmissionWebhook,ValidatingAdmissionWebhook
+  - role: worker
+    labels:
+      carbon-region: "region-solar"
+    kubeadmConfigPatches:
+      - |
+        kind: JoinConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            node-labels: "carbon-region=region-solar"
+  - role: worker
+    labels:
+      carbon-region: "region-wind"
+    kubeadmConfigPatches:
+      - |
+        kind: JoinConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            node-labels: "carbon-region=region-wind"
+  - role: worker
+    labels:
+      carbon-region: "region-mixed"
+    kubeadmConfigPatches:
+      - |
+        kind: JoinConfiguration
+        nodeRegistration:
+          kubeletExtraArgs:
+            node-labels: "carbon-region=region-mixed"

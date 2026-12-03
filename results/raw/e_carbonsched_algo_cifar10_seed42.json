@@ -1,0 +1,105 @@
+{
+  "config": {
+    "name": "e_carbonsched_algo_cifar10_seed42",
+    "algorithm": "carbonsched",
+    "dataset": "cifar10",
+    "seed": 42,
+    "num_rounds": 2,
+    "num_clients": 10,
+    "clients_per_round": 2,
+    "alpha": 0.5,
+    "scheduler_policy": "carbon_aware"
+  },
+  "final_accuracy": 0.2673,
+  "final_loss": 3.7726366756439207,
+  "best_accuracy": 0.2745,
+  "accuracy_std": 0.025150000000000006,
+  "round_results": [
+    {
+      "round": 0,
+      "accuracy": 0.2242,
+      "loss": 2.5773357795715333,
+      "best_accuracy": 0.2242,
+      "duration_s": 78.32270693778992,
+      "selected_clients": [
+        2,
+        3
+      ],
+      "num_updates": 2,
+      "width_ratios": [
+        1.0,
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 86.5,
+      "avg_carbon_intensity_norm": 0.13307692307692306,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 1
+      }
+    },
+    {
+      "round": 1,
+      "accuracy": 0.2745,
+      "loss": 3.7009751903533936,
+      "best_accuracy": 0.2745,
+      "duration_s": 54.96938943862915,
+      "selected_clients": [
+        0,
+        9
+      ],
+      "num_updates": 2,
+      "width_ratios": [
+        1.0,
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 90.0,
+      "avg_carbon_intensity_norm": 0.13846153846153847,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 2
+      }
+    }
+  ],
+  "energy": {
+    "experiment_name": "e_carbonsched_algo_cifar10_seed42",
+    "config_name": "carbonsched",
+    "seed": 42,
+    "total_energy_kwh": 0.0008174287088757725,
+    "total_carbon_gco2": 0.07176365248281116,
+    "total_duration_s": 92.2001383304596,
+    "avg_carbon_intensity": 88.25,
+    "num_rounds_tracked": 2,
+    "caapkwh": 282.6043202386373
+  },
+  "energy_per_round": [
+    {
+      "round": 0,
+      "energy_kwh": 0.0005156946617166733,
+      "duration_s": 58.40184044837952,
+      "carbon_intensity_gco2_kwh": 86.5,
+      "carbon_emissions_gco2": 0.04460758823849224
+    },
+    {
+      "round": 1,
+      "energy_kwh": 0.0003017340471590991,
+      "duration_s": 33.79829788208008,
+      "carbon_intensity_gco2_kwh": 90.0,
+      "carbon_emissions_gco2": 0.02715606424431892
+    }
+  ],
+  "subnet_accuracies": {
+    "0.25": 0.1,
+    "0.5": 0.109,
+    "0.75": 0.1002,
+    "1.0": 0.2642
+  },
+  "scheduling_stats": {
+    "deferrals": 0,
+    "relocations": 0,
+    "scheduled": 2
+  }
+}

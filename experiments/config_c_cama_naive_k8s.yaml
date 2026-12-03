@@ -1,0 +1,27 @@
+# Config (c): CAMA + Naive K8s Scheduling
+# CAMA algorithm with round-robin K8s node assignment (no carbon awareness)
+name: cama_naive_k8s
+algorithm: cama
+scheduler_policy: naive
+
+fl:
+  num_clients: 10
+  clients_per_round: 1
+  num_rounds: 100
+  alpha: 0.5
+
+training:
+  local_epochs: 2
+  learning_rate: 0.01
+  momentum: 0.9
+  weight_decay: 0.0001
+  batch_size: 64
+
+carbon:
+  source: synthetic
+  scheduler_policy: naive
+
+notes: >
+  CAMA with naive K8s scheduling: pods assigned to nodes via round-robin
+  without considering carbon intensity. Isolates the effect of K8s
+  orchestration overhead from carbon-aware scheduling benefits.

@@ -1,0 +1,54 @@
+# ==============================================================
+# CarbonSched-FL: Unified FL Client/Server Docker Image (CUDA)
+# ==============================================================
+# Single parameterized image — role selected via FL_ROLE env var.
+#
+# Usage:
+#   docker build -f docker/Dockerfile.fl -t carbonsched-fl:latest .
+#   docker run -e FL_ROLE=server carbonsched-fl:latest
+#   docker run -e FL_ROLE=client -e CLIENT_ID=0 carbonsched-fl:latest
+# ==============================================================
+
+FROM pytorch/pytorch:2.3.0-cuda12.1-cudnn8-runtime
+
+# Avoid interactive prompts during package installation
+ENV DEBIAN_FRONTEND=noninteractive
+
+# System dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Install Python dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy application code
+COPY fl_core/ ./fl_core/
+COPY carbon_data/ ./carbon_data/
+COPY docker/entrypoint.sh ./entrypoint.sh
+RUN chmod +x entrypoint.sh
+
+# ── Environment variables (overridden per-pod via K8s spec) ──
+ENV FL_ROLE=client
+ENV FL_ALGORITHM=cama
+ENV CLIENT_ID=0
+ENV SERVER_ADDRESS=fl-server:50051
+ENV DATASET=cifar10
+ENV WIDTH_RATIO=1.0
+ENV CARBON_SOURCE=synthetic
+ENV CUDA_VISIBLE_DEVICES=0
+ENV NUM_ROUNDS=100
+ENV SEED=42
+ENV DATA_DIR=/data
+ENV OUTPUT_DIR=/results
+
+# Create data and results directories
+RUN mkdir -p /data /results
+
+# Expose gRPC port (server mode)
+EXPOSE 50051
+
+ENTRYPOINT ["./entrypoint.sh"]

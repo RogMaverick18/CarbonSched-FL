@@ -1,0 +1,278 @@
+{
+  "total_runs": 30,
+  "completed": 30,
+  "failed": 0,
+  "elapsed_seconds": 92961.54003047943,
+  "runs": [
+    {
+      "run_name": "a_fedavg_cifar10_seed42",
+      "config": "a_fedavg",
+      "dataset": "cifar10",
+      "seed": 42,
+      "final_accuracy": 0.7457,
+      "total_energy_kwh": 0.026617724712251708,
+      "status": "completed"
+    },
+    {
+      "run_name": "a_fedavg_cifar10_seed123",
+      "config": "a_fedavg",
+      "dataset": "cifar10",
+      "seed": 123,
+      "final_accuracy": 0.6597,
+      "total_energy_kwh": 0.024163369153148605,
+      "status": "completed"
+    },
+    {
+      "run_name": "a_fedavg_cifar10_seed456",
+      "config": "a_fedavg",
+      "dataset": "cifar10",
+      "seed": 456,
+      "final_accuracy": 0.6489,
+      "total_energy_kwh": 0.023909734059096723,
+      "status": "completed"
+    },
+    {
+      "run_name": "b_fedzero_cifar10_seed42",
+      "config": "b_fedzero",
+      "dataset": "cifar10",
+      "seed": 42,
+      "final_accuracy": 0.7302,
+      "total_energy_kwh": 0.024300070559918004,
+      "status": "completed"
+    },
+    {
+      "run_name": "b_fedzero_cifar10_seed123",
+      "config": "b_fedzero",
+      "dataset": "cifar10",
+      "seed": 123,
+      "final_accuracy": 0.7506,
+      "total_energy_kwh": 0.024635477660879625,
+      "status": "completed"
+    },
+    {
+      "run_name": "b_fedzero_cifar10_seed456",
+      "config": "b_fedzero",
+      "dataset": "cifar10",
+      "seed": 456,
+      "final_accuracy": 0.6666,
+      "total_energy_kwh": 0.025126451861881765,
+      "status": "completed"
+    },
+    {
+      "run_name": "c_cama_only_cifar10_seed42",
+      "config": "c_cama_only",
+      "dataset": "cifar10",
+      "seed": 42,
+      "final_accuracy": 0.3598,
+      "total_energy_kwh": 0.029324390245307762,
+      "status": "completed"
+    },
+    {
+      "run_name": "c_cama_only_cifar10_seed123",
+      "config": "c_cama_only",
+      "dataset": "cifar10",
+      "seed": 123,
+      "final_accuracy": 0.7499,
+      "total_energy_kwh": 0.028379548013961014,
+      "status": "completed"
+    },
+    {
+      "run_name": "c_cama_only_cifar10_seed456",
+      "config": "c_cama_only",
+      "dataset": "cifar10",
+      "seed": 456,
+      "final_accuracy": 0.7242,
+      "total_energy_kwh": 0.02677045026793174,
+      "status": "completed"
+    },
+    {
+      "run_name": "d_cama_naive_k8s_cifar10_seed42",
+      "config": "d_cama_naive_k8s",
+      "dataset": "cifar10",
+      "seed": 42,
+      "final_accuracy": 0.5382,
+      "total_energy_kwh": 0.0288604149883656,
+      "status": "completed"
+    },
+    {
+      "run_name": "d_cama_naive_k8s_cifar10_seed123",
+      "config": "d_cama_naive_k8s",
+      "dataset": "cifar10",
+      "seed": 123,
+      "final_accuracy": 0.7622,
+      "total_energy_kwh": 0.05229284706566543,
+      "status": "completed"
+    },
+    {
+      "run_name": "d_cama_naive_k8s_cifar10_seed456",
+      "config": "d_cama_naive_k8s",
+      "dataset": "cifar10",
+      "seed": 456,
+      "final_accuracy": 0.718,
+      "total_energy_kwh": 0.043783192868728005,
+      "status": "completed"
+    },
+    {
+      "run_name": "e_carbonsched_fl_cifar10_seed42",
+      "config": "e_carbonsched_fl",
+      "dataset": "cifar10",
+      "seed": 42,
+      "final_accuracy": 0.5692,
+      "total_energy_kwh": 0.03130651901085888,
+      "status": "completed"
+    },
+    {
+      "run_name": "e_carbonsched_fl_cifar10_seed123",
+      "config": "e_carbonsched_fl",
+      "dataset": "cifar10",
+      "seed": 123,
+      "final_accuracy": 0.6573,
+      "total_energy_kwh": 0.04168336350538146,
+      "status": "completed"
+    },
+    {
+      "run_name": "e_carbonsched_fl_cifar10_seed456",
+      "config": "e_carbonsched_fl",
+      "dataset": "cifar10",
+      "seed": 456,
+      "final_accuracy": 0.6625,
+      "total_energy_kwh": 0.022684124567279012,
+      "status": "completed"
+    },
+    {
+      "run_name": "a_fedavg_mnist_seed42",
+      "config": "a_fedavg",
+      "dataset": "mnist",
+      "seed": 42,
+      "final_accuracy": 0.9884,
+      "total_energy_kwh": 0.0034661332323893167,
+      "status": "completed"
+    },
+    {
+      "run_name": "a_fedavg_mnist_seed123",
+      "config": "a_fedavg",
+      "dataset": "mnist",
+      "seed": 123,
+      "final_accuracy": 0.9906,
+      "total_energy_kwh": 0.002957318823293364,
+      "status": "completed"
+    },
+    {
+      "run_name": "a_fedavg_mnist_seed456",
+      "config": "a_fedavg",
+      "dataset": "mnist",
+      "seed": 456,
+      "final_accuracy": 0.9906,
+      "total_energy_kwh": 0.0033138663755919065,
+      "status": "completed"
+    },
+    {
+      "run_name": "b_fedzero_mnist_seed42",
+      "config": "b_fedzero",
+      "dataset": "mnist",
+      "seed": 42,
+      "final_accuracy": 0.9861,
+      "total_energy_kwh": 0.0037730895772671628,
+      "status": "completed"
+    },
+    {
+      "run_name": "b_fedzero_mnist_seed123",
+      "config": "b_fedzero",
+      "dataset": "mnist",
+      "seed": 123,
+      "final_accuracy": 0.9908,
+      "total_energy_kwh": 0.003449213724454598,
+      "status": "completed"
+    },
+    {
+      "run_name": "b_fedzero_mnist_seed456",
+      "config": "b_fedzero",
+      "dataset": "mnist",
+      "seed": 456,
+      "final_accuracy": 0.9927,
+      "total_energy_kwh": 0.003103523347690222,
+      "status": "completed"
+    },
+    {
+      "run_name": "c_cama_only_mnist_seed42",
+      "config": "c_cama_only",
+      "dataset": "mnist",
+      "seed": 42,
+      "final_accuracy": 0.9852,
+      "total_energy_kwh": 0.0036633794346579217,
+      "status": "completed"
+    },
+    {
+      "run_name": "c_cama_only_mnist_seed123",
+      "config": "c_cama_only",
+      "dataset": "mnist",
+      "seed": 123,
+      "final_accuracy": 0.9854,
+      "total_energy_kwh": 0.0032021188728584807,
+      "status": "completed"
+    },
+    {
+      "run_name": "c_cama_only_mnist_seed456",
+      "config": "c_cama_only",
+      "dataset": "mnist",
+      "seed": 456,
+      "final_accuracy": 0.9826,
+      "total_energy_kwh": 0.0029691945737214563,
+      "status": "completed"
+    },
+    {
+      "run_name": "d_cama_naive_k8s_mnist_seed42",
+      "config": "d_cama_naive_k8s",
+      "dataset": "mnist",
+      "seed": 42,
+      "final_accuracy": 0.9867,
+      "total_energy_kwh": 0.005725557061413049,
+      "status": "completed"
+    },
+    {
+      "run_name": "d_cama_naive_k8s_mnist_seed123",
+      "config": "d_cama_naive_k8s",
+      "dataset": "mnist",
+      "seed": 123,
+      "final_accuracy": 0.9861,
+      "total_energy_kwh": 0.0053822581160071735,
+      "status": "completed"
+    },
+    {
+      "run_name": "d_cama_naive_k8s_mnist_seed456",
+      "config": "d_cama_naive_k8s",
+      "dataset": "mnist",
+      "seed": 456,
+      "final_accuracy": 0.984,
+      "total_energy_kwh": 0.005608857968011564,
+      "status": "completed"
+    },
+    {
+      "run_name": "e_carbonsched_fl_mnist_seed42",
+      "config": "e_carbonsched_fl",
+      "dataset": "mnist",
+      "seed": 42,
+      "final_accuracy": 0.9892,
+      "total_energy_kwh": 0.004887779925812701,
+      "status": "completed"
+    },
+    {
+      "run_name": "e_carbonsched_fl_mnist_seed123",
+      "config": "e_carbonsched_fl",
+      "dataset": "mnist",
+      "seed": 123,
+      "final_accuracy": 0.9894,
+      "total_energy_kwh": 0.00582840528378975,
+      "status": "completed"
+    },
+    {
+      "run_name": "e_carbonsched_fl_mnist_seed456",
+      "config": "e_carbonsched_fl",
+      "dataset": "mnist",
+      "seed": 456,
+      "final_accuracy": 0.9876,
+      "total_energy_kwh": 0.005441802274294454,
+      "status": "completed"
+    }
+  ]
+}

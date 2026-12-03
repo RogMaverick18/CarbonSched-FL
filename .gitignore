@@ -1,0 +1,38 @@
+# Virtual environments & Python artifacts
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Datasets & large archives
+data/
+*.zip
+*.tar.gz
+
+# Logs, scratchpads & local planning artifacts
+local_run_logs.txt
+*.log
+scratch/
+implementation_plan_*.md
+.orch-state/
+emissions.csv
+
+# Sensitive / review-internal PDFs & LaTeX build artifacts
+paper/43% detected as AI.pdf
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz
+*.toc
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

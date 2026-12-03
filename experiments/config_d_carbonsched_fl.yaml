@@ -1,0 +1,33 @@
+# Config (d): CarbonSched-FL (Full Proposed System)
+# CAMA + carbon-aware K8s scheduling with multi-signal utility
+name: carbonsched_fl
+algorithm: carbonsched
+scheduler_policy: carbon_aware
+
+fl:
+  num_clients: 10
+  clients_per_round: 1
+  num_rounds: 100
+  alpha: 0.5
+
+training:
+  local_epochs: 2
+  learning_rate: 0.01
+  momentum: 0.9
+  weight_decay: 0.0001
+  batch_size: 64
+
+carbon:
+  source: synthetic
+  scheduler_policy: carbon_aware
+  high_threshold: 400.0
+  low_threshold: 200.0
+  w_carbon: 0.35
+  w_data: 0.25
+  w_staleness: 0.40
+
+notes: >
+  CarbonSched-FL (our proposed method): extends CAMA with multi-signal
+  client selection utility (carbon + data + staleness) and K8s-native
+  scheduling with temporal shifting (deferral) and spatial shifting
+  (pod relocation to low-carbon nodes).

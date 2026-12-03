@@ -1,0 +1,27 @@
+# Config (a): FedZero Baseline
+# Binary energy gate, full model, standard FedAvg aggregation
+name: fedzero_baseline
+algorithm: fedzero
+scheduler_policy: none
+
+fl:
+  num_clients: 10
+  clients_per_round: 1
+  num_rounds: 100
+  alpha: 0.5
+
+training:
+  local_epochs: 2
+  learning_rate: 0.01
+  momentum: 0.9
+  weight_decay: 0.0001
+  batch_size: 64
+
+carbon:
+  source: synthetic
+  scheduler_policy: none
+
+notes: >
+  FedZero baseline: clients participate only when renewable energy
+  exceeds threshold (0.3). Full model always trained (no ordered dropout).
+  Fairness mechanism prioritises underrepresented clients.

@@ -1,0 +1,353 @@
+% ============================================================
+% CarbonSched-FL: Carbon-Aware Kubernetes-Orchestrated
+%                 Federated Learning
+% SmartCom 2026 Camera-Ready Paper
+% Springer CCIS / LNCS Format (svproc.cls)
+% ============================================================
+\documentclass{svproc}
+
+\usepackage{url}
+\def\UrlFont{\rmfamily}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{cite}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+
+% ------------------------------------------------------------
+% Strict Hyphenation Suppression (SmartCom Guideline)
+% ------------------------------------------------------------
+\tolerance=1200
+\emergencystretch=2.5em
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+
+% Float & Spacing Budget Optimisation
+\renewcommand{\topfraction}{0.95}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+\setlength{\abovedisplayskip}{3.5pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{3.5pt plus 1pt minus 1pt}
+\setlength{\textfloatsep}{4pt plus 1pt minus 1pt}
+\setlength{\floatsep}{4pt plus 1pt minus 1pt}
+\setlength{\intextsep}{4pt plus 1pt minus 1pt}
+\setlength{\abovecaptionskip}{3pt plus 1pt minus 1pt}
+\setlength{\belowcaptionskip}{1pt plus 1pt minus 1pt}
+
+\begin{document}
+\mainmatter
+\pagestyle{headings}
+
+\title{CarbonSched-FL: Carbon-Aware Kubernetes-Orchestrated Federated Learning with Multi-Signal Client Selection}
+\titlerunning{CarbonSched-FL: Carbon-Aware Kubernetes-Orchestrated FL}
+
+\author{Karan Thiruvenkatswamy\inst{1} \and Beena B. M.\inst{1}}
+\authorrunning{K. Thiruvenkatswamy and B. M. Beena}
+\tocauthor{Karan Thiruvenkatswamy, Beena B. M.}
+
+\institute{Department of Computer Science and Engineering, Amrita School of Computing,\\
+Amrita Vishwa Vidyapeetham, Bengaluru, Karnataka 560035, India\\
+\email{bl.en.u4aie23112@bl.students.amrita.edu}, \email{bm\_beena@blr.amrita.edu}}
+
+\maketitle
+
+% ============================================================
+% ABSTRACT (Strictly 200-250 words)
+% ============================================================
+\begin{abstract}
+Federated Learning (FL) lets many devices train a model together without pooling raw data. The cost is repeated communication, which consumes energy and produces carbon emissions. Green FL research has explored dynamic model slimming, yet evaluations stay in simulation and ignore container lifecycle overheads in production systems such as Kubernetes. To close this orchestration--algorithm gap, this work introduces CarbonSched-FL, a carbon-aware framework that couples multi-signal client selection with Kubernetes admission control. Clients are ranked by a composite utility of regional carbon intensity, Jensen--Shannon Divergence (JSD) data novelty and anti-starvation staleness. A mutating admission webhook enforces each decision, deferring rounds during carbon peaks or migrating pods to low-carbon nodes. Under non-Independent and Identically Distributed (non-IID) data, Switchable Batch Normalisation (SBN) keeps sub-network statistics separate to limit gradient interference. Trade-offs are scored with Carbon-Adjusted Accuracy Per Kilowatt-Hour (CAAPKWH), which combines accuracy, power draw and carbon intensity. Across 39 thermally stabilised physical runs on CIFAR-10 and MNIST, naive container lifecycles raise energy use by up to 70\%. On CIFAR-10, CarbonSched-FL cuts latency by 9.1 minutes and energy by 13.5\% against naive Kubernetes scheduling. The algorithmic variant reaches 75.76\% accuracy with a CAAPKWH of 24.28, and the Kubernetes variant reaches 75.57\%. Both exceed Federated Averaging (68.48\%), FedZero (71.58\%) and CAMA under naive Kubernetes (67.28\%), with balanced participation (Jain's index $J=0.99$). The results support cloud-native FL and UN Sustainable Development Goals 12 and 13.
+\keywords{Federated Learning, Carbon-Aware Computing, Kubernetes Orchestration, Client Selection, Green AI, Non-IID Data}
+\end{abstract}
+
+% ============================================================
+% 1. INTRODUCTION
+% ============================================================
+\section{Introduction}
+\label{sec:intro}
+
+Deep neural networks now sit behind much of computer vision and edge computing. The energy they draw, and the greenhouse gas emissions that follow, keep climbing. Benchmark datasets such as CIFAR-10~\cite{ref_cifar10} have driven a lot of architectural progress, but training complex models still burns a great deal of electricity. Federated Learning (FL)~\cite{ref_fedavg} has become the standard way to train on distributed data without moving it. Its repeated communication rounds across many client devices push aggregate power draw and carbon emissions up further~\cite{ref_strubell}.
+
+Several recent studies tackle carbon-efficient federated training. FedZero~\cite{ref_fedzero} uses binary participation gates and schedules clients only inside local renewable excess-power windows. Carbon-Aware Model Adaptation (CAMA)~\cite{ref_cama} takes a different route. It relies on ordered dropout~\cite{ref_fjord} to scale sub-network width with the instantaneous regional carbon forecast. EcoLearn~\cite{ref_ecolearn} combines carbon-guided client sampling with straggler over-provisioning. All of these share one blind spot, though. Their evaluations stay inside synthetic simulations or abstract mathematical models. Production client workloads run on container orchestrators such as Kubernetes (K8s)~\cite{ref_k8s}, where real container lifecycles add overheads that a simulation never sees. Scheduling queue delays, image pulling, pod initialisation and namespace cleanup all cost time and energy.
+
+This study identifies three weak points in sustainable federated learning systems.
+\textit{(1) The Orchestration--Algorithm Gap:} Container lifecycle operations in production orchestrators add latency and energy. In the experiments reported here, naive Kubernetes pod scheduling raised per-round energy by 61\% to 70\%. Model-slimming algorithms do not account for that cost.
+\textit{(2) Internal Covariate Shift in Adaptive-Width FL:} Ordered-dropout architectures such as CAMA~\cite{ref_cama} and HeteroFL~\cite{ref_heterofl} share one set of batch normalisation running statistics across sub-networks of different widths. Under non-IID skew~\cite{ref_kairouz}, statistics from narrow sub-networks can corrupt the global representation, and accuracy degrades in mid-training.
+\textit{(3) Absence of Unified Eco-Systems Metrics:} FL work usually reports test accuracy, energy in kilowatt-hours (kWh) and grid carbon intensity separately. Without a composite benchmark, it is hard to see when a small accuracy gain demands a disproportionate energy investment.
+
+The proposed study answers these problems with \textbf{CarbonSched-FL}, an end-to-end framework that joins algorithmic client selection with Kubernetes-native container orchestration. A multi-signal ranking engine scores each client on regional grid carbon intensity, local dataset novelty through Jensen--Shannon Divergence (JSD), and participation staleness. A custom Kubernetes mutating admission webhook enforces the resulting policy. It defers rounds during high-carbon intervals and relocates pods to low-carbon nodes. To curb normalisation drift, Switchable Batch Normalisation (SBN) keeps sub-network running statistics apart, which reduces cross-width interference. Finally, the Carbon-Adjusted Accuracy Per Kilowatt-Hour (CAAPKWH) metric is formulated to benchmark these eco-efficiency trade-offs on one scale.
+
+% ============================================================
+% 2. RELATED WORK AND TAXONOMY
+% ============================================================
+\section{Related Work}
+\label{sec:related}
+
+Federated Averaging (FedAvg), formalised by McMahan et al.~\cite{ref_fedavg}, coordinates decentralised optimisation. Each round, a central global model goes out to a random subset of clients. Real client data is rarely IID, and under non-IID distributions FedAvg suffers from client drift. FedProx~\cite{ref_fedprox} answered with proximal regularisation, and SCAFFOLD~\cite{ref_scaffold} with variance reduction. Production-scale deployments described by Bonawitz et al.~\cite{ref_bonawitz} add a further point. Systems-level coordination, device availability and hardware stragglers are practical barriers that matter as much as statistical divergence.
+
+Henderson et al.~\cite{ref_henderson} and Patterson et al.~\cite{ref_patterson} quantified the environmental footprint of deep learning in detail. Their work shows that operational emissions swing widely with local grid composition and with the time of execution. Inside distributed learning, FedZero~\cite{ref_fedzero} uses renewable energy forecasts to engage clients only when clean power is plentiful, and it drops a round when local generation falls under a threshold. CAMA~\cite{ref_cama} instead adapts how much each client trains. It uses ordered dropout~\cite{ref_fjord} to map renewable availability onto discrete sub-network width ratios $w \in \{0.25, 0.50, 0.75, 1.00\}$. CAMA depends on standard Batch Normalisation (BN)~\cite{ref_ioffe}, however, and BN becomes statistically inconsistent when different clients update overlapping parameter subsets under non-IID skew~\cite{ref_wu_gn}.
+
+On the infrastructure side, carbon-aware Kubernetes scheduling has mostly dealt with batch workload migration and time-shifting in cloud datacentres~\cite{ref_carbon_survey,ref_kind}. Coupling Kubernetes admission control directly with federated client selection appears to be unexplored in the literature reviewed here. The comparative taxonomy in Table~\ref{tab:taxonomy} (Section~\ref{sec:results}) summarises the gap. Existing approaches do not support Kubernetes admission control, multi-metric client selection and non-IID stabilised normalisation at the same time.
+
+% ============================================================
+% 3. METHODOLOGY
+% ============================================================
+\section{Methodology}
+\label{sec:methodology}
+
+\subsection{Formal Problem Formulation}
+Consider a federated network of $N$ client nodes $\mathcal{C} = \{1, 2, \dots, N\}$ orchestrated across a multi-node Kubernetes cluster. Client $i$ holds a private dataset $\mathcal{D}_i$ whose label distribution is $\mathbf{p}_i = [p_{i,1}, \dots, p_{i,C}]$ over $C$ classes. Training runs for $T$ communication rounds. At round $t \in \{1, \dots, T\}$ the cluster scheduler has three jobs. It selects a client subset $\mathcal{S}_t \subseteq \mathcal{C}$ with cardinality $|\mathcal{S}_t| = K$ (here $K = 1$, a client fraction of $C_{\text{frac}} = 0.10$ out of $N = 10$). It assigns an adaptive sub-network width ratio $w_i^{(t)} \in \{0.25, 0.50, 0.75, 1.00\}$. And it routes container execution to a cluster node $m \in \mathcal{M}$.
+
+Let $\text{CI}(r, t) \in [0, \text{CI}_{\max}]$ denote the regional grid carbon intensity in gCO$_2$/kWh for region $r$ at time $t$. The normalised carbon intensity is $\text{CI}_{\text{norm}}(r, t) = \text{CI}(r, t) / \text{CI}_{\max}$, which gives the renewable signal $e_i^{(t)} = 1 - \text{CI}_{\text{norm}}(r_i, t)$. Training a sub-model at width $w_i^{(t)}$ incurs computational energy $E_{\text{comp}}(w_i^{(t)})$. Placing client $i$'s pod on node $m$ adds a container lifecycle orchestration delay $\tau_{\text{K8s}}$ and an associated idle energy $E_{\text{idle}}$. The multi-objective optimisation problem is then:
+\begin{align}
+    \min_{\mathcal{S}_t, \{w_i^{(t)}\}, \{x_{i,m}^{(t)}\}} & \sum_{t=1}^T \sum_{i \in \mathcal{S}_t} \left[ \left( E_{\text{comp}}(w_i^{(t)}) + E_{\text{idle}}(\tau_{\text{K8s}}) \right) \cdot \sum_{m \in \mathcal{M}} x_{i,m}^{(t)} \text{CI}(r_m, t) \right] \label{eq:objective} \\
+    \text{subject to:} \quad & \sum_{m \in \mathcal{M}} x_{i,m}^{(t)} = 1, \; |\mathcal{S}_t| = K, \; J(\mathbf{n}) \ge J_{\min}, \; \mathcal{L}(\theta^{(T)}; \mathcal{D}) \le \epsilon, \label{eq:cons}
+\end{align}
+where $x_{i,m}^{(t)} \in \{0, 1\}$ denotes container node placement. Here, $J(\mathbf{n}) = (\sum_{i=1}^N n_i^{\text{cum}})^2 / (N \sum_{i=1}^N (n_i^{\text{cum}})^2)$ is Jain's Fairness Index over cumulative client participations $\mathbf{n} = [n_1^{\text{cum}}, \dots, n_N^{\text{cum}}]$, and $\mathcal{L}(\theta^{(T)})$ is the global task loss over domain $\mathcal{D}$. Constraint~(\ref{eq:cons}) prevents degenerate trivial policies (e.g., zero training) by bounding terminal task loss, which CarbonSched relaxes into online data novelty ($D$) and staleness ($S$) surrogates. Problem~(\ref{eq:objective}) is a mixed-integer program that is NP-hard in general, which motivates the decoupled multi-signal scheduling policy.
+
+\subsection{Multi-Signal Client Utility Function}
+To select clients without central data collection, CarbonSched-FL ranks them with a composite utility score $U(i, t) = \lambda_{\text{carbon}} C(i, t) + \lambda_{\text{data}} D(i) + \lambda_{\text{stale}} S(i, t)$, using calibrated weights $\lambda_{\text{carbon}} = 0.35$, $\lambda_{\text{data}} = 0.25$ and $\lambda_{\text{stale}} = 0.40$. The three terms are:
+\textit{(i) Carbon Utility:} $C(i, t) = 1 - \text{CI}_{\text{norm}}(r_i, t)$ favours regions that are currently running on clean renewable energy;
+\textit{(ii) Data Utility:} $D(i) = \text{JSD}(\mathbf{p}_i \parallel \mathbf{p}_{\text{global}}) = \tfrac{1}{2} D_{\text{KL}}(\mathbf{p}_i \parallel \mathbf{m}_i) + \tfrac{1}{2} D_{\text{KL}}(\mathbf{p}_{\text{global}} \parallel \mathbf{m}_i)$, with $\mathbf{m}_i = \tfrac{1}{2}(\mathbf{p}_i + \mathbf{p}_{\text{global}})$, measures the divergence between a client's label distribution and the global uniform prior $\mathbf{p}_{\text{global}}$. Clients holding underrepresented class samples score higher, which helps against non-IID forgetting;
+\textit{(iii) Anti-Starvation Staleness:} $S(i, t) = \min(1.0, \Delta t_i / N)$, where $\Delta t_i$ is the number of rounds since client $i$ last took part and $N$ is the total client count. The score grows linearly, so a client that keeps being passed over steadily gains priority. That spreads coverage across all class partitions.
+
+\subsection{Spatio-Temporal Kubernetes Orchestration}
+Scheduling decisions reach Kubernetes through two coordinated mechanisms.
+\textit{(1) Temporal Deferral Gate:} If the minimum carbon intensity across all cluster regions is above the threshold $\tau_{\text{defer}} = 0.60$ ($\min_{r} \text{CI}_{\text{norm}}(r, t) > 0.60$), round $t$ is deferred. No energy is spent, and the server checks grid intensity again at the next half-hour interval.
+\textit{(2) Spatial Pod Relocation via Mutating Admission Webhook:} Relocation is triggered when the selected client $i$ sits in an energy-constrained region ($\text{CI}_{\text{norm}} > 0.34$) and a cleaner node exists ($\min_{r} \text{CI}_{\text{norm}} \le 0.32$). The Kubernetes mutating webhook intercepts the incoming pod's \texttt{CREATE} request. It injects a \texttt{nodeSelector} patch that binds the container to the cleanest node, and it sets $w_i^{(t)} = 1.00$. Otherwise the scheduler quantises the renewable signal $v = 1 - \text{CI}_{\text{norm}}(r_i, t)$ into a width $w_i^{(t)} \in \{0.25, 0.50, 0.75, 1.00\}$. Here $\text{Quantise}(v)$ gives width $1.00$ for $v \ge 0.68$, $0.75$ for $0.50 \le v < 0.68$, $0.50$ for $0.25 \le v < 0.50$, and $0.25$ for $v < 0.25$. Fig.~\ref{fig:architecture} illustrates the complete orchestration workflow.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=\columnwidth]{figures/architecture_diagram.png}
+\caption{CarbonSched-FL system architecture: (Top) Global control plane ingests multi-signal telemetry (carbon, JSD, staleness) into a composite utility ranking engine. (Second) Cloud-native Kubernetes mutating admission webhook executes temporal deferral and spatial pod relocation. (Third) Heterogeneous edge cluster executes full-width or sliced subnets, stabilised by Switchable Batch Normalisation (SBN). (Bottom) Federated aggregator and closed-loop hardware telemetry feed CAAPKWH eco-benchmarking and parameter broadcast.}
+\label{fig:architecture}
+\end{figure}
+
+\begin{algorithm}[!t]
+\caption{CarbonSched-FL Multi-Signal Selection and Webhook Admission}
+\label{alg:carbonsched}
+\begin{algorithmic}[1]
+\scriptsize
+\REQUIRE Client pool $\mathcal{C}$, carbon intensities $\{\text{CI}(r_i, t)\}$, label distributions $\{\mathbf{p}_i\}$, target cardinality $K$, weights $(\lambda_{\text{carbon}}, \lambda_{\text{data}}, \lambda_{\text{stale}})$.
+\ENSURE Selected client set $\mathcal{S}_t$, width ratios $\{w_i^{(t)}\}$, pod placement patches.
+\STATE $\text{CI}_{\text{norm}}(r_i, t) \leftarrow \text{CI}(r_i, t) / \text{CI}_{\max}, \quad \forall i \in \mathcal{C}$
+\IF{$\min_{i \in \mathcal{C}} \text{CI}_{\text{norm}}(r_i, t) > 0.60$}
+    \STATE \textbf{return} $\mathcal{S}_t = \emptyset$, Action = DEFERRED \COMMENT{Temporal shifting: defer round}
+\ENDIF
+\FOR{each client $i \in \mathcal{C}$}
+    \STATE $C(i, t) \leftarrow 1 - \text{CI}_{\text{norm}}(r_i, t); \; D(i) \leftarrow \text{JSD}(\mathbf{p}_i \| \mathbf{p}_{\text{global}}); \; S(i, t) \leftarrow \min(1.0, \Delta t_i / N)$
+    \STATE $U(i, t) \leftarrow \lambda_{\text{carbon}} \cdot C(i, t) + \lambda_{\text{data}} \cdot D(i) + \lambda_{\text{stale}} \cdot S(i, t)$
+\ENDFOR
+\STATE Rank clients descending by $U(i, t)$; select top-$K$ into $\mathcal{S}_t$.
+\STATE $\Delta t_j \leftarrow \Delta t_j + 1, \quad \forall j \in \mathcal{C} \setminus \mathcal{S}_t$ \COMMENT{Increment unselected client staleness}
+\FOR{each selected client $i \in \mathcal{S}_t$}
+    \IF{$\text{CI}_{\text{norm}}(r_i, t) > 0.34$ \textbf{and} $\min_r \text{CI}_{\text{norm}} \le 0.32$}
+        \STATE Webhook injects \texttt{nodeSelector: \char`\{carbon-region: clean-node\char`\}}; \quad $w_i^{(t)} \leftarrow 1.00$
+    \ELSE
+        \STATE $w_i^{(t)} \leftarrow \text{Quantise}(1 - \text{CI}_{\text{norm}}(r_i, t)) \in \{0.25, 0.50, 0.75, 1.00\}$ \COMMENT{Tiered width allocation}
+    \ENDIF
+    \STATE Reset staleness counter: $\Delta t_i \leftarrow 0$.
+\ENDFOR
+\STATE \textbf{return} $\mathcal{S}_t$, $\{w_i^{(t)}\}$, Webhook admission decisions.
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Switchable Batch Normalisation (SBN) and CAAPKWH Metric}
+Under ordered dropout, convolutional filters are sliced dynamically, so layer $l$ keeps output channels $1 \dots \lceil w \cdot C_{\text{out}} \rceil$. Standard CAMA shares a single set of batch normalisation parameters across every width level. Under non-IID data, local gradients from narrow clients then corrupt the shared running statistics and wreck the feature scaling seen by full-width models. (Testing Group Normalisation~\cite{ref_wu_gn} to avoid running statistics collapsed further to 48.86\% due to severe cross-subnet gradient interference on narrow 2-channel groups). To counter this covariate collapse, CarbonSched-FL equips every convolutional block with Switchable Batch Normalisation (SBN). Each width ratio $w \in \{0.25, 0.50, 0.75, 1.00\}$ gets independent parameters, $\text{BN}_w(x) = \gamma_w \frac{x - \mu_w}{\sqrt{\sigma_w^2 + \epsilon}} + \beta_w$. Clients update only the parameters of their active width $w_i^{(t)}$, and server aggregation keeps the updates of each width separate. A test-time calibration pass over 8 forward minibatches reduces covariate drift further.
+
+To put multi-dimensional evaluation on one scale, Carbon-Adjusted Accuracy Per Kilowatt-Hour (CAAPKWH) is defined as:
+\begin{equation}
+    \text{CAAPKWH} = \frac{A \cdot (1 - \overline{\text{CI}}_{\text{norm}})}{E_{\text{total}}},
+    \label{eq:caapkwh}
+\end{equation}
+where $A \in [0, 1]$ is test accuracy, $\overline{\text{CI}}_{\text{norm}} \in [0, 1]$ is the mean normalised grid carbon intensity during training, and $E_{\text{total}}$ is the total energy in kWh measured through hardware telemetry. A higher CAAPKWH means better carbon-adjusted learning efficiency.
+
+\subsection{Experimental Setup and Hardware Telemetry}
+\label{subsec:setup}
+
+\textbf{Datasets and Non-IID Partitioning:} Experiments use CIFAR-10~\cite{ref_cifar10} (50,000 train / 10,000 test $32\times32\times3$ images) and MNIST~\cite{ref_mnist} (60,000 train / 10,000 test $28\times28$ greyscale images), both with 10 classes. Non-IID heterogeneity across $N = 10$ clients comes from Dirichlet allocation with concentration $\alpha = 0.5$.
+
+\textbf{Architectures, Training Protocol, and Hardware:} For CIFAR-10 the model is an ordered-dropout ResNet-18~\cite{ref_resnet} adapted for $32\times32$ inputs (stride-1 initial convolution, no max-pooling). For MNIST it is a 2-layer CNN ($1\rightarrow32\rightarrow64$ channels). Training uses SGD with momentum 0.9, weight decay $10^{-4}$, an initial learning rate of 0.01 with cosine decay, batch size 64, and $E = 5$ local epochs per round over $T = 60$ communication rounds (300 effective local epochs). One client is selected per round ($K = 1$, $C_{\text{frac}} = 0.10$ out of $N = 10$), which preserves CAMA's canonical 10\% partial participation ratio while ensuring unpolluted per-client GPU power telemetry on single-device hardware. Runs were executed on a workstation with an AMD Ryzen 5 4600H CPU, 16~GB RAM and an NVIDIA GeForce GTX 1650 GPU (Ubuntu 22.04, PyTorch 2.1). Energy is tracked with CodeCarbon~\cite{ref_codecarbon}, which queries NVIDIA NVML at 15-s intervals. To avoid thermal throttling between runs, an active GPU cooldown pauses execution until core temperature falls below 46$^\circ$C. Every configuration is evaluated over three random seeds (42, 123, 456).
+
+% ============================================================
+% 4. EMPIRICAL RESULTS AND DISCUSSION
+% ============================================================
+\section{Empirical Results and Discussion}
+\label{sec:results}
+
+The proposed framework is benchmarked against the established federated learning paradigms in the taxonomy of Table~\ref{tab:taxonomy}.
+
+\begin{table}[!t]
+\centering
+\caption{Taxonomy and Qualitative Comparison of Federated Learning Frameworks.}
+\label{tab:taxonomy}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Framework} & \textbf{Carbon-} & \textbf{Temporal} & \textbf{Spatial} & \textbf{Kubernetes} & \textbf{Normalisation} & \textbf{Fairness} \\
+ & \textbf{Aware?} & \textbf{Deferral} & \textbf{Placement} & \textbf{Admission} & \textbf{Stabilisation} & \textbf{Mechanism} \\
+\midrule
+FedAvg~\cite{ref_fedavg} & No & No & No & No & Standard BN & Random \\
+FedProx~\cite{ref_fedprox} & No & No & No & No & Standard BN & Random \\
+FjORD~\cite{ref_fjord} & No & No & No & No & Distillation & FairX \\
+FedZero~\cite{ref_fedzero} & Clean-only & Binary & No & No & Standard BN & Queue-based \\
+CAMA~\cite{ref_cama} & Continuous & No & No & No & Standard BN (Shared) & Random \\
+EcoLearn~\cite{ref_ecolearn} & Forecast & Greedy & No & No & Standard BN & Overprovision \\
+\textbf{CarbonSched-FL [Proposed]} & \textbf{Continuous} & \textbf{Adaptive} & \textbf{Dynamic Webhook} & \textbf{Mutating Controller} & \textbf{Switchable BN} & \textbf{Linear Staleness ($J=0.99$)} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Accuracy Convergence and Robustness}
+Fig.~\ref{fig:acc_convergence} shows accuracy convergence on CIFAR-10 over 60 communication rounds. The MNIST curves all settle above 98.4\% and are listed in Table~\ref{tab:benchmark_results}. On CIFAR-10, CarbonSched (Algo) [Proposed] and CarbonSched-FL (K8s) [Proposed] converge best, reaching 75.76\% $\pm$ 0.16\% and 75.57\% $\pm$ 1.48\% test accuracy. Both are ahead of FedAvg (68.48\% $\pm$ 4.33\%), FedZero (71.58\% $\pm$ 3.58\%) and CAMA under naive Kubernetes orchestration (67.28\% $\pm$ 9.69\%). With only three seeds, though, the gap to FedZero is not much larger than the spread across seeds. CarbonSched's tight variance ($\pm 0.16\%$) stems from its deterministic staleness rotation ($J=0.99$) combined with post-round SBN calibration, avoiding single-client final-round normalization shocks.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.88\columnwidth]{figures/accuracy_convergence_cifar10.png}
+\caption{Test accuracy convergence on CIFAR-10 across 60 rounds (mean $\pm$ std over 3 seeds). Default batch normalisation collapses mid-training (dashed line), whereas Switchable BatchNorm enables stable convergence.}
+\label{fig:acc_convergence}
+\end{figure}
+
+The convergence curve shows why Switchable BatchNorm is needed. Under standard batch normalisation, CAMA collapses mid-training to 61.13\% $\pm$ 17.81\%, falling to 35.98\% on Seed 42. With SBN, CAMA converges smoothly to 73.64\% $\pm$ 1.05\%, and the run-to-run standard deviation drops by about 17$\times$. MNIST is less prone to covariate shift. There all methods converge above 98.4\%, and CarbonSched-FL reaches 98.87\% $\pm$ 0.08\%, slightly under the 98.99\% of FedAvg and FedZero.
+
+\subsection{Energy, Latency, and Systems Overhead}
+Table~\ref{tab:benchmark_results} lists the full multi-metric results for both datasets. Naive Kubernetes orchestration of CAMA lengthens CIFAR-10 wall-clock time by 69.4\% (42.2 to 71.5 minutes) and lifts energy from 0.0258 to 0.0416 kWh (+61.2\%). MNIST is worse in relative terms. A round takes only about 2 seconds, so container lifecycle overhead dominates. Run duration doubles from 2.9 to 5.9 minutes and energy rises by 70\% ($p = 0.006$, Cohen's $d = -7.52$).
+
+CarbonSched-FL reduces this penalty through spatial relocation. Pods are routed to consolidated low-carbon worker nodes, so container initialisation latency falls by 9.1 minutes on CIFAR-10 (62.4 against 71.5 minutes) and total energy drops by 13.5\% (0.0360 against 0.0416 kWh). Both differences are smaller than the spread across seeds ($\pm$19.2 and $\pm$18.3 minutes), so they are best read as a trend rather than a settled effect. The standalone algorithmic variant, CarbonSched (Algo), uses only 0.0217 kWh. That is less than FedZero (0.0247 kWh) and FedAvg (0.0249 kWh). On MNIST, the multi-width SBN calibration after each round adds a fixed overhead that is noticeable on 2-second epochs (4.6 against 2.9 minutes). On CIFAR-10's longer horizon the savings from elastic slicing outweigh it, reducing standalone energy by 12.8\% relative to FedAvg (0.0217 vs. 0.0249~kWh).
+
+\begin{table}[!t]
+\centering
+\caption{Empirical Benchmark Results across CIFAR-10 and MNIST (Mean $\pm$ Std across 3 Seeds $\times$ 60 Rounds).}
+\label{tab:benchmark_results}
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Configuration} & \textbf{Final Acc (\%)} & \textbf{Best Acc (\%)} & \textbf{Energy (kWh)} & \textbf{Time (min)} & \textbf{Jain ($J$)} & \textbf{CAAPKWH} \\
+\midrule
+\multicolumn{7}{l}{\textbf{Panel A: CIFAR-10 (ResNet-18, Non-IID Dirichlet $\alpha = 0.5$)}} \\
+FedAvg~\cite{ref_fedavg} & 68.48 $\pm$ 4.33 & 76.50 & 0.0249 $\pm$ 0.0012 & 39.9 $\pm$ 2.3 & 0.884 & 18.30 $\pm$ 0.26 \\
+FedZero~\cite{ref_fedzero} & 71.58 $\pm$ 3.58 & \textbf{78.19} & 0.0247 $\pm$ 0.0003 & 39.0 $\pm$ 0.5 & \textbf{1.000} & 21.06 $\pm$ 0.86 \\
+CAMA (Default BN)~\cite{ref_cama} & 61.13 $\pm$ 17.81 & 75.12 & 0.0282 $\pm$ 0.0011 & 43.1 $\pm$ 4.8 & 0.842 & 18.58 $\pm$ 5.92 \\
+CAMA (Switchable BN)~\cite{ref_cama} & 73.64 $\pm$ 1.05 & 75.30 & 0.0258 $\pm$ 0.0025 & 42.2 $\pm$ 5.0 & 0.842 & 22.38 $\pm$ 0.61 \\
+CAMA + Naive K8s~\cite{ref_cama} & 67.28 $\pm$ 9.69 & 76.08 & 0.0416 $\pm$ 0.0097 & 71.5 $\pm$ 18.3 & 0.842 & 13.84 $\pm$ 1.51 \\
+\textbf{CarbonSched (Algo) [Proposed]} & \textbf{75.76 $\pm$ 0.16} & 76.58 & \textbf{0.0217 $\pm$ 0.0019} & \textbf{34.4 $\pm$ 2.8} & 0.991 & \textbf{24.28 $\pm$ 2.25} \\
+\textbf{CarbonSched-FL (K8s) [Proposed]} & 75.57 $\pm$ 1.48 & 76.06 & 0.0360 $\pm$ 0.0097 & 62.4 $\pm$ 19.2 & 0.989 & 17.01 $\pm$ 5.00 \\
+\midrule
+\multicolumn{7}{l}{\textbf{Panel B: MNIST (CNN, Non-IID Dirichlet $\alpha = 0.5$)}} \\
+FedAvg~\cite{ref_fedavg} & \textbf{98.99 $\pm$ 0.10} & 99.11 & \textbf{0.0032 $\pm$ 0.0002} & \textbf{2.9 $\pm$ 0.1} & 0.995 & 231.57 $\pm$ 15.46 \\
+FedZero~\cite{ref_fedzero} & \textbf{98.99 $\pm$ 0.28} & \textbf{99.29} & 0.0034 $\pm$ 0.0003 & \textbf{2.9 $\pm$ 0.0} & \textbf{1.000} & 224.38 $\pm$ 19.73 \\
+CAMA (Switchable BN)~\cite{ref_cama} & 98.44 $\pm$ 0.13 & 99.21 & 0.0033 $\pm$ 0.0003 & \textbf{2.9 $\pm$ 0.1} & 0.988 & \textbf{237.92 $\pm$ 21.51} \\
+CAMA + Naive K8s~\cite{ref_cama} & 98.56 $\pm$ 0.12 & 99.21 & 0.0056 $\pm$ 0.0001 & 5.9 $\pm$ 0.1 & 0.988 & 140.67 $\pm$ 3.72 \\
+\textbf{CarbonSched (Algo) [Proposed]} & 98.78 $\pm$ 0.17 & 98.87 & 0.0050 $\pm$ 0.0006 & 4.6 $\pm$ 1.0 & 0.992 & 146.96 $\pm$ 9.16 \\
+\textbf{CarbonSched-FL (K8s) [Proposed]} & 98.87 $\pm$ 0.08 & 99.04 & 0.0054 $\pm$ 0.0004 & 5.7 $\pm$ 0.4 & 0.991 & 148.43 $\pm$ 10.08 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Client Participation Fairness Analysis}
+Fig.~\ref{fig:systems_fairness}(a) shows how often each client trained across the non-IID partitions. With unadjusted carbon-aware selection ($\lambda_{\text{stale}} = 0.20$), clients in fossil-fuel regions (clients 1, 6, 7 and 8) starved. They were never selected in any of the 60 rounds, and Jain's Fairness Index fell to $J = 0.48$. Client 7 held over 50\% of the class 0 samples, so the global model became blind to that class.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.82\columnwidth]{figures/systems_fairness_analysis.png}
+\caption{Systems and fairness evaluation: (a) Client participation distribution, eliminating starvation ($J = 0.48 \to 0.99$); (b) Cumulative wall-clock latency growth across 60 communication rounds.}
+\label{fig:systems_fairness}
+\end{figure}
+
+The linear staleness term ($S(i, t) = \min(1.0, \Delta t_i / N)$), together with rebalanced utility weights ($\lambda_{\text{stale}} = 0.40$), fixes this. As Fig.~\ref{fig:systems_fairness}(a) shows, every client participates 5--7 times in all three seeds, and equity rises to $J = 0.99$. Fig.~\ref{fig:systems_fairness}(b) shows the delays of naive scheduling piling up round after round. CarbonSched-FL's spatial pod consolidation slows that growth over time.
+
+\subsection{CAAPKWH Eco-Efficiency Benchmark}
+CAAPKWH balances accuracy, energy and carbon efficiency. On CIFAR-10, CarbonSched (Algo) [Proposed] posts the highest composite score, 24.28 $\pm$ 2.25. That is up to 32.7\% above FedAvg (18.30), and it also clears CAMA with SBN (22.38) and FedZero (21.06). In containerised settings, CarbonSched-FL (K8s) [Proposed] scores 17.01 $\pm$ 5.00, which is 22.9\% above CAMA+Naive K8s (13.84). Joint orchestration therefore wins back part of the carbon efficiency lost to container runtime overhead. On MNIST the ordering reverses. FedAvg, FedZero and CAMA with SBN all score higher (224--238 against about 147--148), and the extra energy per run is the likely cause.
+
+% ============================================================
+% 5. CONCLUSION AND FUTURE DIRECTIONS
+% ============================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+This work presented CarbonSched-FL, which unites multi-signal client selection with Kubernetes admission orchestration. The framework reconciles grid carbon intensity, JSD data novelty and linear staleness ($J=0.99$), and it shifts workloads in space and time before they run. Switchable Batch Normalisation limits the covariate collapse seen under ordered dropout and stabilises non-IID training, cutting the standard deviation from $\pm 17.81\%$ to $\pm 1.05\%$. With it, CarbonSched reaches 75.76\% accuracy on CIFAR-10. Spatial pod consolidation also trims container lifecycle overhead, which otherwise inflates energy use by up to 70\% on short tasks. It saves 9.1 minutes of latency and lifts containerised CAAPKWH to 17.01, a 22.9\% gain over naive Kubernetes scheduling.
+
+The 10-node KinD testbed also marks practical scaling limits. Reaching hundreds of geo-distributed nodes would need hierarchical webhook proxies to avoid admission bottlenecks. The four discrete slicing tiers ($w \in \{0.25, 0.50, 0.75, 1.00\}$) could be extended to continuous layer-wise pruning. Future work will look at cross-datacentre wide-area telemetry with streaming carbon APIs, and at reinforcement-learning-guided carbon dispatching across hybrid edge-cloud clusters.
+
+\begin{thebibliography}{22}
+\scriptsize
+\setlength{\itemsep}{0pt plus 0.2pt minus 0.1pt}
+\setlength{\parsep}{0pt}
+\setlength{\parskip}{0pt}
+
+\bibitem{ref_cifar10}
+Krizhevsky, A.: Learning multiple layers of features from tiny images. Technical Report, University of Toronto (2009)
+
+\bibitem{ref_fedavg}
+McMahan, B., Moore, E., Ramage, D., Hampson, S., Ag{\"u}era y Arcas, B.: Communication-efficient learning of deep networks from decentralized data. In: Proc. 20th Int. Conf. on Artificial Intelligence and Statistics (AISTATS), pp. 1273--1282 (2017)
+
+\bibitem{ref_strubell}
+Strubell, E., Ganesh, A., McCallum, A.: Energy and policy considerations for deep learning in NLP. In: Proc. 57th Annual Meeting of the Association for Computational Linguistics (ACL), pp. 3645--3650 (2019)
+
+\bibitem{ref_fedzero}
+Wiesner, P., Khalili, R., Grinwald, D., Agrawal, P., Thamsen, L., Kao, O.: FedZero: Leveraging renewable excess energy in federated learning. In: Proc. 15th ACM Int. Conf. on Future Energy Systems (e-Energy), pp. 282--296 (2024)
+
+\bibitem{ref_cama}
+Chaitanya Kumar, M.S., Satya Narayana, S., Bao, Y., Wang, X., Drew, S.: Energy-efficient federated learning with dynamic model size allocation. arXiv preprint arXiv:2411.15481 (2024)
+
+\bibitem{ref_fjord}
+Horv\'{a}th, S., Laskaridis, S., Almeida, M., Leontiadis, I., Venieris, S., Lane, N.: FjORD: Fair and accurate federated learning under heterogeneous targets with ordered dropout. In: Advances in Neural Information Processing Systems (NeurIPS), vol. 34, pp. 12876--12889 (2021)
+
+\bibitem{ref_ecolearn}
+Mehboob, T., Bashir, N., Iglesias, J.O., Zink, M., Irwin, D.: EcoLearn: Optimizing the carbon footprint of federated learning. In: Proc. 10th ACM/IEEE Symposium on Edge Computing (SEC), pp. 1--14 (2025)
+
+\bibitem{ref_k8s}
+The Kubernetes Authors: Kubernetes: Production-grade container orchestration (2024), \url{https://kubernetes.io/}
+
+\bibitem{ref_heterofl}
+Diao, E., Ding, J., Tarokh, V.: HeteroFL: Computation and communication efficient federated learning for heterogeneous clients. In: Proc. Int. Conf. on Learning Representations (ICLR) (2021)
+
+\bibitem{ref_kairouz}
+Kairouz, P., McMahan, H.B., Avent, B., et al.: Advances and open problems in federated learning. Foundations and Trends in Machine Learning 14(1--2), 1--210 (2021)
+
+\bibitem{ref_fedprox}
+Li, T., Sahu, A.K., Zaheer, M., Sanjabi, M., Talwalkar, A., Smith, V.: Federated optimization in heterogeneous networks. In: Proc. 3rd Conf. on Machine Learning and Systems (MLSys), pp. 429--450 (2020)
+
+\bibitem{ref_scaffold}
+Karimireddy, S.P., Kale, S., Mohri, M., Reddi, S., Stich, S., Suresh, A.T.: SCAFFOLD: Stochastic controlled averaging for federated learning. In: Proc. 37th Int. Conf. on Machine Learning (ICML), pp. 5132--5143 (2020)
+
+\bibitem{ref_bonawitz}
+Bonawitz, K., Eichner, H., Grieskamp, W., et al.: Towards federated learning at scale: A system design. In: Proc. 2nd Conf. on Machine Learning and Systems (MLSys), pp. 374--388 (2019)
+
+\bibitem{ref_henderson}
+Henderson, P., Hu, J., Romoff, J., et al.: Towards the systematic reporting of the energy and carbon footprints of machine learning. Journal of Machine Learning Research 21(248), 1--43 (2020)
+
+\bibitem{ref_patterson}
+Patterson, D., Gonzalez, J., Le, Q., et al.: Carbon emissions and large neural network training. arXiv preprint arXiv:2104.10350 (2021)
+
+\bibitem{ref_ioffe}
+Ioffe, S., Szegedy, C.: Batch normalization: Accelerating deep network training by reducing internal covariate shift. In: Proc. 32nd Int. Conf. on Machine Learning (ICML), pp. 448--456 (2015)
+
+\bibitem{ref_wu_gn}
+Wu, Y., He, K.: Group normalization. In: Proc. European Conf. on Computer Vision (ECCV), pp. 3--19 (2018)
+
+\bibitem{ref_carbon_survey}
+Liu, L., Qu, H., Chen, L., Buyya, R.: A survey on energy-efficient and carbon-aware scheduling in cloud and edge computing. ACM Computing Surveys 57(3), 1--38 (2025)
+
+\bibitem{ref_kind}
+Kubernetes SIGs: KinD: Kubernetes in Docker (2024), \url{https://kind.sigs.k8s.io/}
+
+\bibitem{ref_mnist}
+LeCun, Y., Bottou, L., Bengio, Y., Haffner, P.: Gradient-based learning applied to document recognition. Proceedings of the IEEE 86(11), 2278--2324 (1998)
+
+\bibitem{ref_resnet}
+He, K., Zhang, X., Ren, S., Sun, J.: Deep residual learning for image recognition. In: Proc. IEEE Conf. on Computer Vision and Pattern Recognition (CVPR), pp. 770--778 (2016)
+
+\bibitem{ref_codecarbon}
+Schmidt, V., Goyal, K., Joshi, A., et al.: CodeCarbon: Estimate and track carbon emissions from machine learning computing (2021), \url{https://github.com/mlco2/codecarbon}
+
+\end{thebibliography}
+
+\end{document}

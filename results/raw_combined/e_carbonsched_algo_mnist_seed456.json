@@ -1,0 +1,1783 @@
+{
+  "config": {
+    "name": "e_carbonsched_algo_mnist_seed456",
+    "algorithm": "carbonsched",
+    "dataset": "mnist",
+    "seed": 456,
+    "num_rounds": 60,
+    "num_clients": 10,
+    "clients_per_round": 1,
+    "alpha": 0.5,
+    "scheduler_policy": "carbon_aware"
+  },
+  "final_accuracy": 0.9854,
+  "final_loss": 0.07311450769603252,
+  "best_accuracy": 0.9865,
+  "accuracy_std": 0.004155550505047451,
+  "round_results": [
+    {
+      "round": 0,
+      "accuracy": 0.4244,
+      "loss": 1.7561509881973267,
+      "best_accuracy": 0.4244,
+      "duration_s": 6.490840196609497,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 1
+      }
+    },
+    {
+      "round": 1,
+      "accuracy": 0.4449,
+      "loss": 1.977411463546753,
+      "best_accuracy": 0.4449,
+      "duration_s": 6.660907983779907,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 2
+      }
+    },
+    {
+      "round": 2,
+      "accuracy": 0.7533,
+      "loss": 0.656263175201416,
+      "best_accuracy": 0.7533,
+      "duration_s": 5.8097827434539795,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 3
+      }
+    },
+    {
+      "round": 3,
+      "accuracy": 0.6704,
+      "loss": 1.055346656703949,
+      "best_accuracy": 0.7533,
+      "duration_s": 5.75104546546936,
+      "selected_clients": [
+        2
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 244.0,
+      "avg_carbon_intensity_norm": 0.37538461538461537,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 4
+      }
+    },
+    {
+      "round": 4,
+      "accuracy": 0.6828,
+      "loss": 0.9649076930046081,
+      "best_accuracy": 0.7533,
+      "duration_s": 5.440768241882324,
+      "selected_clients": [
+        5
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 5
+      }
+    },
+    {
+      "round": 5,
+      "accuracy": 0.6648,
+      "loss": 1.1880662214279174,
+      "best_accuracy": 0.7533,
+      "duration_s": 5.82966685295105,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 6
+      }
+    },
+    {
+      "round": 6,
+      "accuracy": 0.6862,
+      "loss": 1.4950391960144043,
+      "best_accuracy": 0.7533,
+      "duration_s": 6.553980350494385,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 7
+      }
+    },
+    {
+      "round": 7,
+      "accuracy": 0.9107,
+      "loss": 0.33815277976989744,
+      "best_accuracy": 0.9107,
+      "duration_s": 4.212405443191528,
+      "selected_clients": [
+        9
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 237.0,
+      "avg_carbon_intensity_norm": 0.3646153846153846,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 8
+      }
+    },
+    {
+      "round": 8,
+      "accuracy": 0.9262,
+      "loss": 0.25861984510421754,
+      "best_accuracy": 0.9262,
+      "duration_s": 4.8797607421875,
+      "selected_clients": [
+        4
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 237.0,
+      "avg_carbon_intensity_norm": 0.3646153846153846,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 9
+      }
+    },
+    {
+      "round": 9,
+      "accuracy": 0.8075,
+      "loss": 0.5538905344009399,
+      "best_accuracy": 0.9262,
+      "duration_s": 5.943248271942139,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 10
+      }
+    },
+    {
+      "round": 10,
+      "accuracy": 0.9682,
+      "loss": 0.15073142821788788,
+      "best_accuracy": 0.9682,
+      "duration_s": 5.837205171585083,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 11
+      }
+    },
+    {
+      "round": 11,
+      "accuracy": 0.8538,
+      "loss": 0.47339321184158323,
+      "best_accuracy": 0.9682,
+      "duration_s": 6.694606304168701,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 12
+      }
+    },
+    {
+      "round": 12,
+      "accuracy": 0.8412,
+      "loss": 0.5750525350570679,
+      "best_accuracy": 0.9682,
+      "duration_s": 5.292518138885498,
+      "selected_clients": [
+        2
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 244.0,
+      "avg_carbon_intensity_norm": 0.37538461538461537,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 13
+      }
+    },
+    {
+      "round": 13,
+      "accuracy": 0.8248,
+      "loss": 0.5944299979209899,
+      "best_accuracy": 0.9682,
+      "duration_s": 5.8434412479400635,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 14
+      }
+    },
+    {
+      "round": 14,
+      "accuracy": 0.8957,
+      "loss": 0.36013672664165497,
+      "best_accuracy": 0.9682,
+      "duration_s": 6.445801734924316,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 15
+      }
+    },
+    {
+      "round": 15,
+      "accuracy": 0.962,
+      "loss": 0.1700878882229328,
+      "best_accuracy": 0.9682,
+      "duration_s": 5.660203218460083,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 16
+      }
+    },
+    {
+      "round": 16,
+      "accuracy": 0.8985,
+      "loss": 0.3120775775909424,
+      "best_accuracy": 0.9682,
+      "duration_s": 6.701830625534058,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 17
+      }
+    },
+    {
+      "round": 17,
+      "accuracy": 0.8953,
+      "loss": 0.3298151283383369,
+      "best_accuracy": 0.9682,
+      "duration_s": 5.841238737106323,
+      "selected_clients": [
+        5
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 18
+      }
+    },
+    {
+      "round": 18,
+      "accuracy": 0.9141,
+      "loss": 0.30425419110059737,
+      "best_accuracy": 0.9682,
+      "duration_s": 8.36596393585205,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 19
+      }
+    },
+    {
+      "round": 19,
+      "accuracy": 0.9248,
+      "loss": 0.2966711368560791,
+      "best_accuracy": 0.9682,
+      "duration_s": 6.539926052093506,
+      "selected_clients": [
+        2
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 244.0,
+      "avg_carbon_intensity_norm": 0.37538461538461537,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 20
+      }
+    },
+    {
+      "round": 20,
+      "accuracy": 0.8691,
+      "loss": 0.3848710391044617,
+      "best_accuracy": 0.9682,
+      "duration_s": 7.925946474075317,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 21
+      }
+    },
+    {
+      "round": 21,
+      "accuracy": 0.974,
+      "loss": 0.12402984229922294,
+      "best_accuracy": 0.974,
+      "duration_s": 7.183610677719116,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 22
+      }
+    },
+    {
+      "round": 22,
+      "accuracy": 0.9506,
+      "loss": 0.18335224690437316,
+      "best_accuracy": 0.974,
+      "duration_s": 9.01131558418274,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 23
+      }
+    },
+    {
+      "round": 23,
+      "accuracy": 0.928,
+      "loss": 0.22718365606069565,
+      "best_accuracy": 0.974,
+      "duration_s": 8.249293327331543,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 24
+      }
+    },
+    {
+      "round": 24,
+      "accuracy": 0.9741,
+      "loss": 0.12914973046779632,
+      "best_accuracy": 0.9741,
+      "duration_s": 5.231118440628052,
+      "selected_clients": [
+        9
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 237.0,
+      "avg_carbon_intensity_norm": 0.3646153846153846,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 25
+      }
+    },
+    {
+      "round": 25,
+      "accuracy": 0.9484,
+      "loss": 0.18942081965208055,
+      "best_accuracy": 0.9741,
+      "duration_s": 9.130576372146606,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 26
+      }
+    },
+    {
+      "round": 26,
+      "accuracy": 0.9399,
+      "loss": 0.23460323786735535,
+      "best_accuracy": 0.9741,
+      "duration_s": 6.765828371047974,
+      "selected_clients": [
+        2
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 244.0,
+      "avg_carbon_intensity_norm": 0.37538461538461537,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 27
+      }
+    },
+    {
+      "round": 27,
+      "accuracy": 0.9213,
+      "loss": 0.24428639047145845,
+      "best_accuracy": 0.9741,
+      "duration_s": 8.219082832336426,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 28
+      }
+    },
+    {
+      "round": 28,
+      "accuracy": 0.9771,
+      "loss": 0.10333277586996556,
+      "best_accuracy": 0.9771,
+      "duration_s": 8.148844003677368,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 29
+      }
+    },
+    {
+      "round": 29,
+      "accuracy": 0.9669,
+      "loss": 0.12691696375608444,
+      "best_accuracy": 0.9771,
+      "duration_s": 9.566184997558594,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 30
+      }
+    },
+    {
+      "round": 30,
+      "accuracy": 0.9523,
+      "loss": 0.17032630661129952,
+      "best_accuracy": 0.9771,
+      "duration_s": 7.657876014709473,
+      "selected_clients": [
+        5
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 31
+      }
+    },
+    {
+      "round": 31,
+      "accuracy": 0.9482,
+      "loss": 0.17570849882364273,
+      "best_accuracy": 0.9771,
+      "duration_s": 8.538095951080322,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 32
+      }
+    },
+    {
+      "round": 32,
+      "accuracy": 0.9605,
+      "loss": 0.1526406166255474,
+      "best_accuracy": 0.9771,
+      "duration_s": 7.93315577507019,
+      "selected_clients": [
+        4
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 237.0,
+      "avg_carbon_intensity_norm": 0.3646153846153846,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 33
+      }
+    },
+    {
+      "round": 33,
+      "accuracy": 0.9744,
+      "loss": 0.11014383699893951,
+      "best_accuracy": 0.9771,
+      "duration_s": 10.353631496429443,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 34
+      }
+    },
+    {
+      "round": 34,
+      "accuracy": 0.9823,
+      "loss": 0.09246088598370553,
+      "best_accuracy": 0.9823,
+      "duration_s": 7.384499788284302,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 35
+      }
+    },
+    {
+      "round": 35,
+      "accuracy": 0.9706,
+      "loss": 0.12057085145711899,
+      "best_accuracy": 0.9823,
+      "duration_s": 8.469465970993042,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 36
+      }
+    },
+    {
+      "round": 36,
+      "accuracy": 0.9693,
+      "loss": 0.13888505209088325,
+      "best_accuracy": 0.9823,
+      "duration_s": 7.489177465438843,
+      "selected_clients": [
+        2
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 244.0,
+      "avg_carbon_intensity_norm": 0.37538461538461537,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 37
+      }
+    },
+    {
+      "round": 37,
+      "accuracy": 0.9754,
+      "loss": 0.10547832455635071,
+      "best_accuracy": 0.9823,
+      "duration_s": 11.123536586761475,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 38
+      }
+    },
+    {
+      "round": 38,
+      "accuracy": 0.9678,
+      "loss": 0.12383520660996437,
+      "best_accuracy": 0.9823,
+      "duration_s": 9.048220157623291,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 39
+      }
+    },
+    {
+      "round": 39,
+      "accuracy": 0.9816,
+      "loss": 0.08887161379456521,
+      "best_accuracy": 0.9823,
+      "duration_s": 8.234219551086426,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 40
+      }
+    },
+    {
+      "round": 40,
+      "accuracy": 0.9865,
+      "loss": 0.07840465386211871,
+      "best_accuracy": 0.9865,
+      "duration_s": 6.213624954223633,
+      "selected_clients": [
+        9
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 237.0,
+      "avg_carbon_intensity_norm": 0.3646153846153846,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 41
+      }
+    },
+    {
+      "round": 41,
+      "accuracy": 0.9781,
+      "loss": 0.097903277105093,
+      "best_accuracy": 0.9865,
+      "duration_s": 10.112340927124023,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 42
+      }
+    },
+    {
+      "round": 42,
+      "accuracy": 0.9745,
+      "loss": 0.10424602119922638,
+      "best_accuracy": 0.9865,
+      "duration_s": 8.236741065979004,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 43
+      }
+    },
+    {
+      "round": 43,
+      "accuracy": 0.9752,
+      "loss": 0.11003000321686268,
+      "best_accuracy": 0.9865,
+      "duration_s": 6.665941953659058,
+      "selected_clients": [
+        2
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 244.0,
+      "avg_carbon_intensity_norm": 0.37538461538461537,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 44
+      }
+    },
+    {
+      "round": 44,
+      "accuracy": 0.9722,
+      "loss": 0.11322627317607403,
+      "best_accuracy": 0.9865,
+      "duration_s": 7.501758098602295,
+      "selected_clients": [
+        5
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 45
+      }
+    },
+    {
+      "round": 45,
+      "accuracy": 0.9819,
+      "loss": 0.08260506630837917,
+      "best_accuracy": 0.9865,
+      "duration_s": 9.17079210281372,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 46
+      }
+    },
+    {
+      "round": 46,
+      "accuracy": 0.9787,
+      "loss": 0.09171775922179222,
+      "best_accuracy": 0.9865,
+      "duration_s": 8.317668437957764,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 47
+      }
+    },
+    {
+      "round": 47,
+      "accuracy": 0.9834,
+      "loss": 0.08216390441060066,
+      "best_accuracy": 0.9865,
+      "duration_s": 7.6396324634552,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 48
+      }
+    },
+    {
+      "round": 48,
+      "accuracy": 0.985,
+      "loss": 0.07316970290988684,
+      "best_accuracy": 0.9865,
+      "duration_s": 9.173354148864746,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 49
+      }
+    },
+    {
+      "round": 49,
+      "accuracy": 0.9837,
+      "loss": 0.07897095552682877,
+      "best_accuracy": 0.9865,
+      "duration_s": 9.60001015663147,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 50
+      }
+    },
+    {
+      "round": 50,
+      "accuracy": 0.9838,
+      "loss": 0.08268685393631459,
+      "best_accuracy": 0.9865,
+      "duration_s": 8.483799934387207,
+      "selected_clients": [
+        2
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 244.0,
+      "avg_carbon_intensity_norm": 0.37538461538461537,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 51
+      }
+    },
+    {
+      "round": 51,
+      "accuracy": 0.9837,
+      "loss": 0.07801887840628624,
+      "best_accuracy": 0.9865,
+      "duration_s": 10.380203247070312,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 52
+      }
+    },
+    {
+      "round": 52,
+      "accuracy": 0.9844,
+      "loss": 0.08051779594123364,
+      "best_accuracy": 0.9865,
+      "duration_s": 8.709681987762451,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 53
+      }
+    },
+    {
+      "round": 53,
+      "accuracy": 0.9846,
+      "loss": 0.07747265709340573,
+      "best_accuracy": 0.9865,
+      "duration_s": 9.176954984664917,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 54
+      }
+    },
+    {
+      "round": 54,
+      "accuracy": 0.9853,
+      "loss": 0.072967123131454,
+      "best_accuracy": 0.9865,
+      "duration_s": 10.995920419692993,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 55
+      }
+    },
+    {
+      "round": 55,
+      "accuracy": 0.9854,
+      "loss": 0.07246931286603213,
+      "best_accuracy": 0.9865,
+      "duration_s": 7.136464357376099,
+      "selected_clients": [
+        5
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 56
+      }
+    },
+    {
+      "round": 56,
+      "accuracy": 0.9856,
+      "loss": 0.07303178795874118,
+      "best_accuracy": 0.9865,
+      "duration_s": 9.763373613357544,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 57
+      }
+    },
+    {
+      "round": 57,
+      "accuracy": 0.9856,
+      "loss": 0.07321322505176067,
+      "best_accuracy": 0.9865,
+      "duration_s": 7.6781816482543945,
+      "selected_clients": [
+        2
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 244.0,
+      "avg_carbon_intensity_norm": 0.37538461538461537,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 58
+      }
+    },
+    {
+      "round": 58,
+      "accuracy": 0.9853,
+      "loss": 0.07293948283791542,
+      "best_accuracy": 0.9865,
+      "duration_s": 10.861751079559326,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 59
+      }
+    },
+    {
+      "round": 59,
+      "accuracy": 0.9855,
+      "loss": 0.0731071440950036,
+      "best_accuracy": 0.9865,
+      "duration_s": 7.732216119766235,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 200.0,
+      "avg_carbon_intensity_norm": 0.3076923076923077,
+      "scheduling_stats": {
+        "deferrals": 0,
+        "relocations": 0,
+        "scheduled": 60
+      }
+    }
+  ],
+  "energy": {
+    "experiment_name": "e_carbonsched_algo_mnist_seed456",
+    "config_name": "carbonsched",
+    "seed": 456,
+    "total_energy_kwh": 0.004980020404929304,
+    "total_carbon_gco2": 1.0247815809031742,
+    "total_duration_s": 293.18574261665344,
+    "avg_carbon_intensity": 208.95,
+    "num_rounds_tracked": 60,
+    "caapkwh": 134.26286352926937
+  },
+  "energy_per_round": [
+    {
+      "round": 0,
+      "energy_kwh": 4.6757615274853174e-05,
+      "duration_s": 3.3665482997894287,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.009351523054970634
+    },
+    {
+      "round": 1,
+      "energy_kwh": 5.7797617382473414e-05,
+      "duration_s": 4.161428451538086,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.011559523476494683
+    },
+    {
+      "round": 2,
+      "energy_kwh": 0.00014650291375422318,
+      "duration_s": 3.3427951335906982,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.029300582750844635
+    },
+    {
+      "round": 3,
+      "energy_kwh": 4.331276151869032e-05,
+      "duration_s": 3.118518829345703,
+      "carbon_intensity_gco2_kwh": 244.0,
+      "carbon_emissions_gco2": 0.010568313810560438
+    },
+    {
+      "round": 4,
+      "energy_kwh": 4.1588326295216875e-05,
+      "duration_s": 2.9943594932556152,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.008317665259043375
+    },
+    {
+      "round": 5,
+      "energy_kwh": 9.524989211854581e-05,
+      "duration_s": 3.378995895385742,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.01904997842370916
+    },
+    {
+      "round": 6,
+      "energy_kwh": 5.7372020350562204e-05,
+      "duration_s": 4.1307854652404785,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.01147440407011244
+    },
+    {
+      "round": 7,
+      "energy_kwh": 2.5221056408352322e-05,
+      "duration_s": 1.8159160614013672,
+      "carbon_intensity_gco2_kwh": 237.0,
+      "carbon_emissions_gco2": 0.0059773903687795
+    },
+    {
+      "round": 8,
+      "energy_kwh": 3.4149845441182456e-05,
+      "duration_s": 2.4587888717651367,
+      "carbon_intensity_gco2_kwh": 237.0,
+      "carbon_emissions_gco2": 0.008093513369560242
+    },
+    {
+      "round": 9,
+      "energy_kwh": 4.753612478574117e-05,
+      "duration_s": 3.4226009845733643,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.009507224957148234
+    },
+    {
+      "round": 10,
+      "energy_kwh": 0.00014292662356716593,
+      "duration_s": 3.385742664337158,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.028585324713433186
+    },
+    {
+      "round": 11,
+      "energy_kwh": 5.860499872101678e-05,
+      "duration_s": 4.219559907913208,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.011720999744203356
+    },
+    {
+      "round": 12,
+      "energy_kwh": 3.9741274383332994e-05,
+      "duration_s": 2.8613717555999756,
+      "carbon_intensity_gco2_kwh": 244.0,
+      "carbon_emissions_gco2": 0.00969687094953325
+    },
+    {
+      "round": 13,
+      "energy_kwh": 0.00010403940191207046,
+      "duration_s": 3.4083478450775146,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.020807880382414094
+    },
+    {
+      "round": 14,
+      "energy_kwh": 5.608364939689636e-05,
+      "duration_s": 4.038022756576538,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.011216729879379272
+    },
+    {
+      "round": 15,
+      "energy_kwh": 0.00014510560802452545,
+      "duration_s": 3.259687900543213,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.029021121604905088
+    },
+    {
+      "round": 16,
+      "energy_kwh": 5.531717671288384e-05,
+      "duration_s": 3.9828367233276367,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.011063435342576769
+    },
+    {
+      "round": 17,
+      "energy_kwh": 4.668705330954658e-05,
+      "duration_s": 3.3614678382873535,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.009337410661909316
+    },
+    {
+      "round": 18,
+      "energy_kwh": 7.84527493847741e-05,
+      "duration_s": 5.648597955703735,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.01569054987695482
+    },
+    {
+      "round": 19,
+      "energy_kwh": 5.232571562131246e-05,
+      "duration_s": 3.767451524734497,
+      "carbon_intensity_gco2_kwh": 244.0,
+      "carbon_emissions_gco2": 0.01276747461160024
+    },
+    {
+      "round": 20,
+      "energy_kwh": 7.048773103290135e-05,
+      "duration_s": 5.0751166343688965,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.01409754620658027
+    },
+    {
+      "round": 21,
+      "energy_kwh": 6.034793787532383e-05,
+      "duration_s": 4.345051527023315,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.012069587575064766
+    },
+    {
+      "round": 22,
+      "energy_kwh": 8.647220664554172e-05,
+      "duration_s": 6.225998878479004,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.017294441329108345
+    },
+    {
+      "round": 23,
+      "energy_kwh": 4.024471666667115e-05,
+      "duration_s": 5.36240553855896,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.00804894333333423
+    },
+    {
+      "round": 24,
+      "energy_kwh": 3.313557638062371e-05,
+      "duration_s": 2.3857614994049072,
+      "carbon_intensity_gco2_kwh": 237.0,
+      "carbon_emissions_gco2": 0.00785313160220782
+    },
+    {
+      "round": 25,
+      "energy_kwh": 8.719990319675869e-05,
+      "duration_s": 6.278393030166626,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.01743998063935174
+    },
+    {
+      "round": 26,
+      "energy_kwh": 5.6196378337012396e-05,
+      "duration_s": 4.046139240264893,
+      "carbon_intensity_gco2_kwh": 244.0,
+      "carbon_emissions_gco2": 0.013711916314231024
+    },
+    {
+      "round": 27,
+      "energy_kwh": 7.431475321451823e-05,
+      "duration_s": 5.3506622314453125,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.014862950642903647
+    },
+    {
+      "round": 28,
+      "energy_kwh": 7.744060291184319e-05,
+      "duration_s": 5.57572340965271,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.015488120582368637
+    },
+    {
+      "round": 29,
+      "energy_kwh": 0.00014028795416824898,
+      "duration_s": 6.5726282596588135,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.028057590833649795
+    },
+    {
+      "round": 30,
+      "energy_kwh": 6.644227107365926e-05,
+      "duration_s": 4.783843517303467,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.013288454214731852
+    },
+    {
+      "round": 31,
+      "energy_kwh": 0.00014078092722854402,
+      "duration_s": 6.089748859405518,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.028156185445708803
+    },
+    {
+      "round": 32,
+      "energy_kwh": 6.791127059194777e-05,
+      "duration_s": 4.889611482620239,
+      "carbon_intensity_gco2_kwh": 237.0,
+      "carbon_emissions_gco2": 0.01609497113029162
+    },
+    {
+      "round": 33,
+      "energy_kwh": 0.000139600453962393,
+      "duration_s": 6.995284557342529,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.027920090792478598
+    },
+    {
+      "round": 34,
+      "energy_kwh": 6.251286466916403e-05,
+      "duration_s": 4.50092625617981,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.012502572933832806
+    },
+    {
+      "round": 35,
+      "energy_kwh": 7.588988873693678e-05,
+      "duration_s": 5.464071989059448,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.015177977747387356
+    },
+    {
+      "round": 36,
+      "energy_kwh": 4.029029388879666e-05,
+      "duration_s": 4.819863557815552,
+      "carbon_intensity_gco2_kwh": 244.0,
+      "carbon_emissions_gco2": 0.009830831708866386
+    },
+    {
+      "round": 37,
+      "energy_kwh": 0.00011228123638365003,
+      "duration_s": 8.084249019622803,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.022456247276730006
+    },
+    {
+      "round": 38,
+      "energy_kwh": 0.0001389796677315415,
+      "duration_s": 6.217729330062866,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.027795933546308303
+    },
+    {
+      "round": 39,
+      "energy_kwh": 7.511302828788757e-05,
+      "duration_s": 5.408138036727905,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.015022605657577515
+    },
+    {
+      "round": 40,
+      "energy_kwh": 4.7201497687233816e-05,
+      "duration_s": 3.398507833480835,
+      "carbon_intensity_gco2_kwh": 237.0,
+      "carbon_emissions_gco2": 0.011186754951874415
+    },
+    {
+      "round": 41,
+      "energy_kwh": 0.00010051868359247843,
+      "duration_s": 7.237345218658447,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.020103736718495687
+    },
+    {
+      "round": 42,
+      "energy_kwh": 7.78445303440094e-05,
+      "duration_s": 5.604806184768677,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.01556890606880188
+    },
+    {
+      "round": 43,
+      "energy_kwh": 4.0295939166713236e-05,
+      "duration_s": 4.269311904907227,
+      "carbon_intensity_gco2_kwh": 244.0,
+      "carbon_emissions_gco2": 0.00983220915667803
+    },
+    {
+      "round": 44,
+      "energy_kwh": 6.217381689283584e-05,
+      "duration_s": 4.47651481628418,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.012434763378567167
+    },
+    {
+      "round": 45,
+      "energy_kwh": 0.00014246357434488004,
+      "duration_s": 6.515782594680786,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.028492714868976008
+    },
+    {
+      "round": 46,
+      "energy_kwh": 7.445138030582003e-05,
+      "duration_s": 5.360499382019043,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.014890276061164007
+    },
+    {
+      "round": 47,
+      "energy_kwh": 0.0001408674369267316,
+      "duration_s": 4.8769776821136475,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.028173487385346318
+    },
+    {
+      "round": 48,
+      "energy_kwh": 8.849594659275478e-05,
+      "duration_s": 6.371708154678345,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.017699189318550957
+    },
+    {
+      "round": 49,
+      "energy_kwh": 0.00014311658556315828,
+      "duration_s": 6.647232532501221,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.028623317112631656
+    },
+    {
+      "round": 50,
+      "energy_kwh": 6.996911433007982e-05,
+      "duration_s": 5.037776231765747,
+      "carbon_intensity_gco2_kwh": 244.0,
+      "carbon_emissions_gco2": 0.017072463896539478
+    },
+    {
+      "round": 51,
+      "energy_kwh": 0.00010087977184189691,
+      "duration_s": 7.263343572616577,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.020175954368379382
+    },
+    {
+      "round": 52,
+      "energy_kwh": 0.0001344207878233015,
+      "duration_s": 5.715852737426758,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.0268841575646603
+    },
+    {
+      "round": 53,
+      "energy_kwh": 8.587086200714111e-05,
+      "duration_s": 6.18270206451416,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.017174172401428222
+    },
+    {
+      "round": 54,
+      "energy_kwh": 0.00010554276572333442,
+      "duration_s": 7.599079132080078,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.021108553144666885
+    },
+    {
+      "round": 55,
+      "energy_kwh": 0.0001386209116835571,
+      "duration_s": 4.151190519332886,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.02772418233671142
+    },
+    {
+      "round": 56,
+      "energy_kwh": 9.252537952529059e-05,
+      "duration_s": 6.661827325820923,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.018505075905058118
+    },
+    {
+      "round": 57,
+      "energy_kwh": 0.00013731369994650702,
+      "duration_s": 4.494427919387817,
+      "carbon_intensity_gco2_kwh": 244.0,
+      "carbon_emissions_gco2": 0.033504542786947714
+    },
+    {
+      "round": 58,
+      "energy_kwh": 0.00010797238018777635,
+      "duration_s": 7.7740113735198975,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.02159447603755527
+    },
+    {
+      "round": 59,
+      "energy_kwh": 6.877325309647454e-05,
+      "duration_s": 4.951674222946167,
+      "carbon_intensity_gco2_kwh": 200.0,
+      "carbon_emissions_gco2": 0.013754650619294907
+    }
+  ],
+  "subnet_accuracies": {
+    "0.25": 0.3733,
+    "0.5": 0.9312,
+    "0.75": 0.9892,
+    "1.0": 0.9854
+  },
+  "scheduling_stats": {
+    "deferrals": 0,
+    "relocations": 0,
+    "scheduled": 60
+  }
+}

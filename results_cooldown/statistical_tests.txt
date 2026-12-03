@@ -1,0 +1,143 @@
+Statistical Analysis Report
+===========================
+
+--- CAMA Width Adaptation Benefit (a_fedavg vs c_cama_only) ---
+  Dataset: cifar10 (Paired seeds: [42, 123, 456])
+    Accuracy:
+      a_fedavg: mean=0.6848, c_cama_only: mean=0.6113
+      t-test: p=0.6846 
+      Wilcoxon: p=1.0000 
+      Cohen's d: 0.27
+    Energy (kWh):
+      a_fedavg: mean=0.0249, c_cama_only: mean=0.0282
+      t-test: p=0.0209 *
+      Wilcoxon: p=0.2500 
+      Cohen's d: -3.93
+    CAAPKWH:
+      a_fedavg: mean=18.3037, c_cama_only: mean=18.5840
+      t-test: p=0.9547 
+      Wilcoxon: p=1.0000 
+      Cohen's d: -0.04
+
+  Dataset: mnist (Paired seeds: [42, 123, 456])
+    Accuracy:
+      a_fedavg: mean=0.9899, c_cama_only: mean=0.9844
+      t-test: p=0.0591 
+      Wilcoxon: p=0.2500 
+      Cohen's d: 2.27
+    Energy (kWh):
+      a_fedavg: mean=0.0032, c_cama_only: mean=0.0033
+      t-test: p=0.8795 
+      Wilcoxon: p=1.0000 
+      Cohen's d: -0.10
+    CAAPKWH:
+      a_fedavg: mean=231.5653, c_cama_only: mean=237.9207
+      t-test: p=0.6842 
+      Wilcoxon: p=1.0000 
+      Cohen's d: -0.27
+
+--- K8s Orchestration Overhead (c_cama_only vs d_cama_naive_k8s) ---
+  Dataset: cifar10 (Paired seeds: [42, 123, 456])
+    Accuracy:
+      c_cama_only: mean=0.6113, d_cama_naive_k8s: mean=0.6728
+      t-test: p=0.4047 
+      Wilcoxon: p=0.5000 
+      Cohen's d: -0.60
+    Energy (kWh):
+      c_cama_only: mean=0.0282, d_cama_naive_k8s: mean=0.0416
+      t-test: p=0.2041 
+      Wilcoxon: p=0.5000 
+      Cohen's d: -1.07
+    CAAPKWH:
+      c_cama_only: mean=18.5840, d_cama_naive_k8s: mean=13.8415
+      t-test: p=0.4587 
+      Wilcoxon: p=0.5000 
+      Cohen's d: 0.53
+
+  Dataset: mnist (Paired seeds: [42, 123, 456])
+    Accuracy:
+      c_cama_only: mean=0.9844, d_cama_naive_k8s: mean=0.9856
+      t-test: p=0.0413 *
+      Wilcoxon: p=0.2500 
+      Cohen's d: -2.75
+    Energy (kWh):
+      c_cama_only: mean=0.0033, d_cama_naive_k8s: mean=0.0056
+      t-test: p=0.0058 *
+      Wilcoxon: p=0.2500 
+      Cohen's d: -7.52
+    CAAPKWH:
+      c_cama_only: mean=237.9207, d_cama_naive_k8s: mean=140.6717
+      t-test: p=0.0213 *
+      Wilcoxon: p=0.2500 
+      Cohen's d: 3.89
+
+--- Carbon-Aware Scheduling Benefit (d_cama_naive_k8s vs e_carbonsched_fl) ---
+  Dataset: cifar10 (Paired seeds: [42, 123, 456])
+    Accuracy:
+      d_cama_naive_k8s: mean=0.6728, e_carbonsched_fl: mean=0.6297
+      t-test: p=0.3909 
+      Wilcoxon: p=0.5000 
+      Cohen's d: 0.63
+    Energy (kWh):
+      d_cama_naive_k8s: mean=0.0416, e_carbonsched_fl: mean=0.0319
+      t-test: p=0.2884 
+      Wilcoxon: p=0.5000 
+      Cohen's d: 0.83
+    CAAPKWH:
+      d_cama_naive_k8s: mean=13.8415, e_carbonsched_fl: mean=15.8670
+      t-test: p=0.5886 
+      Wilcoxon: p=1.0000 
+      Cohen's d: -0.37
+
+  Dataset: mnist (Paired seeds: [42, 123, 456])
+    Accuracy:
+      d_cama_naive_k8s: mean=0.9856, e_carbonsched_fl: mean=0.9887
+      t-test: p=0.0108 *
+      Wilcoxon: p=0.2500 
+      Cohen's d: -5.51
+    Energy (kWh):
+      d_cama_naive_k8s: mean=0.0056, e_carbonsched_fl: mean=0.0054
+      t-test: p=0.6653 
+      Wilcoxon: p=0.7500 
+      Cohen's d: 0.29
+    CAAPKWH:
+      d_cama_naive_k8s: mean=140.6717, e_carbonsched_fl: mean=148.4289
+      t-test: p=0.5048 
+      Wilcoxon: p=0.7500 
+      Cohen's d: -0.47
+
+--- End-to-End CAMA vs CarbonSched (c_cama_only vs e_carbonsched_fl) ---
+  Dataset: cifar10 (Paired seeds: [42, 123, 456])
+    Accuracy:
+      c_cama_only: mean=0.6113, e_carbonsched_fl: mean=0.6297
+      t-test: p=0.8658 
+      Wilcoxon: p=1.0000 
+      Cohen's d: -0.11
+    Energy (kWh):
+      c_cama_only: mean=0.0282, e_carbonsched_fl: mean=0.0319
+      t-test: p=0.5400 
+      Wilcoxon: p=0.7500 
+      Cohen's d: -0.42
+    CAAPKWH:
+      c_cama_only: mean=18.5840, e_carbonsched_fl: mean=15.8670
+      t-test: p=0.5857 
+      Wilcoxon: p=0.7500 
+      Cohen's d: 0.37
+
+  Dataset: mnist (Paired seeds: [42, 123, 456])
+    Accuracy:
+      c_cama_only: mean=0.9844, e_carbonsched_fl: mean=0.9887
+      t-test: p=0.0059 *
+      Wilcoxon: p=0.2500 
+      Cohen's d: -7.51
+    Energy (kWh):
+      c_cama_only: mean=0.0033, e_carbonsched_fl: mean=0.0054
+      t-test: p=0.0416 *
+      Wilcoxon: p=0.2500 
+      Cohen's d: -2.74
+    CAAPKWH:
+      c_cama_only: mean=237.9207, e_carbonsched_fl: mean=148.4289
+      t-test: p=0.0499 *
+      Wilcoxon: p=0.2500 
+      Cohen's d: 2.49
+

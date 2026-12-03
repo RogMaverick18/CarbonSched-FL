@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: carbon-scheduler
+  namespace: cama-fl
+  labels:
+    app: carbon-scheduler
+    app.kubernetes.io/part-of: carbonsched-fl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: carbon-scheduler
+  template:
+    metadata:
+      labels:
+        app: carbon-scheduler
+    spec:
+      serviceAccountName: carbon-scheduler-sa
+      containers:
+        - name: carbon-scheduler
+          image: carbonsched-scheduler:latest
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8443
+              name: webhook
+          env:
+            - name: CARBON_SOURCE
+              valueFrom:
+                configMapKeyRef:
+                  name: fl-config
+                  key: CARBON_SOURCE
+            - name: CI_HIGH_THRESHOLD
+              valueFrom:
+                configMapKeyRef:
+                  name: fl-config
+                  key: CI_HIGH_THRESHOLD
+            - name: CI_LOW_THRESHOLD
+              valueFrom:
+                configMapKeyRef:
+                  name: fl-config
+                  key: CI_LOW_THRESHOLD
+          volumeMounts:
+            - name: tls-certs
+              mountPath: /certs
+              readOnly: true
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "250m"
+              memory: "256Mi"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8443
+              scheme: HTTPS
+            initialDelaySeconds: 5
+            periodSeconds: 30
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8443
+              scheme: HTTPS
+            initialDelaySeconds: 3
+            periodSeconds: 10
+      volumes:
+        - name: tls-certs
+          secret:
+            secretName: carbon-scheduler-tls
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: carbon-scheduler
+  namespace: cama-fl
+  labels:
+    app: carbon-scheduler
+spec:
+  type: ClusterIP
+  selector:
+    app: carbon-scheduler
+  ports:
+    - port: 443
+      targetPort: 8443
+      name: webhook

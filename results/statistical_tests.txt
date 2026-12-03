@@ -1,0 +1,31 @@
+Statistical Analysis Report
+===========================
+
+Skipping FedAvg vs FedProx (Proximal Regularization) — missing data
+--- CAMA Width Adaptation Benefit (a_fedavg vs c_cama_only) ---
+  Dataset: cifar10 (Paired seeds: [42, 123, 456])
+    Accuracy:
+      a_fedavg: mean=0.6878, c_cama_only: mean=0.2822
+      t-test: p=0.0169 *
+      Wilcoxon: p=0.2500 
+      Cohen's d: 4.38
+    Energy (kWh):
+      a_fedavg: mean=0.0224, c_cama_only: mean=0.0320
+      t-test: p=0.2577 
+      Wilcoxon: p=0.2500 
+      Cohen's d: -0.90
+    CAAPKWH:
+      a_fedavg: mean=23.1598, c_cama_only: mean=6.1683
+      t-test: p=0.0022 *
+      Wilcoxon: p=0.2500 
+      Cohen's d: 12.22
+
+--- FedAvg vs CarbonSched (Algorithmic) (a_fedavg vs e_carbonsched_algo) ---
+  [cifar10] Skipping — need >=2 common seeds
+
+--- FedZero vs CarbonSched (Algorithmic) (b_fedzero vs e_carbonsched_algo) ---
+  [cifar10] Skipping — need >=2 common seeds
+
+Skipping K8s Orchestration Overhead — missing data
+Skipping Carbon-Aware Scheduling Benefit — missing data
+Skipping End-to-End CAMA vs CarbonSched — missing data

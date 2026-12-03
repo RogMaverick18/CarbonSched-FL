@@ -1,0 +1,58 @@
+{
+  "config": {
+    "name": "a_fedavg_cifar10_seed42",
+    "algorithm": "fedavg",
+    "dataset": "cifar10",
+    "seed": 42,
+    "num_rounds": 1,
+    "num_clients": 10,
+    "clients_per_round": 2,
+    "alpha": 0.5,
+    "scheduler_policy": "none"
+  },
+  "final_accuracy": 0.2636,
+  "final_loss": 2.2377486450195314,
+  "best_accuracy": 0.272,
+  "accuracy_std": 0.0,
+  "round_results": [
+    {
+      "round": 0,
+      "accuracy": 0.272,
+      "loss": 2.1977708660125734,
+      "best_accuracy": 0.272,
+      "duration_s": 36.52247452735901,
+      "selected_clients": [
+        0,
+        1
+      ],
+      "num_updates": 2,
+      "width_ratios": [
+        1.0,
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 172.0,
+      "avg_carbon_intensity_norm": 0.26461538461538464
+    }
+  ],
+  "energy": {
+    "experiment_name": "a_fedavg_cifar10_seed42",
+    "config_name": "fedavg",
+    "seed": 42,
+    "total_energy_kwh": 0.00023069887697859014,
+    "total_carbon_gco2": 0.039680206840317506,
+    "total_duration_s": 28.19873285293579,
+    "avg_carbon_intensity": 172.0,
+    "num_rounds_tracked": 1,
+    "caapkwh": 840.261500854096
+  },
+  "energy_per_round": [
+    {
+      "round": 0,
+      "energy_kwh": 0.00023069887697859014,
+      "duration_s": 28.19873285293579,
+      "carbon_intensity_gco2_kwh": 172.0,
+      "carbon_emissions_gco2": 0.039680206840317506
+    }
+  ]
+}

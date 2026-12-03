@@ -1,0 +1,1472 @@
+{
+  "config": {
+    "name": "c_cama_only_mnist_seed123",
+    "algorithm": "cama",
+    "dataset": "mnist",
+    "seed": 123,
+    "num_rounds": 60,
+    "num_clients": 10,
+    "clients_per_round": 1,
+    "alpha": 0.5,
+    "scheduler_policy": "none"
+  },
+  "final_accuracy": 0.9854,
+  "final_loss": 0.04862734531648457,
+  "best_accuracy": 0.9924,
+  "accuracy_std": 0.025650350874793112,
+  "round_results": [
+    {
+      "round": 0,
+      "accuracy": 0.9474,
+      "loss": 0.2113158138036728,
+      "best_accuracy": 0.9474,
+      "duration_s": 5.699117660522461,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 1,
+      "accuracy": 0.6362,
+      "loss": 1.586646813774109,
+      "best_accuracy": 0.9474,
+      "duration_s": 4.582280874252319,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 2,
+      "accuracy": 0.9593,
+      "loss": 0.13039142441749574,
+      "best_accuracy": 0.9593,
+      "duration_s": 4.983326196670532,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 3,
+      "accuracy": 0.8368,
+      "loss": 0.48809161870479584,
+      "best_accuracy": 0.9593,
+      "duration_s": 4.097482919692993,
+      "selected_clients": [
+        8
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 4,
+      "accuracy": 0.9667,
+      "loss": 0.1050284393966198,
+      "best_accuracy": 0.9667,
+      "duration_s": 4.96627140045166,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 5,
+      "accuracy": 0.9759,
+      "loss": 0.07815611927509308,
+      "best_accuracy": 0.9759,
+      "duration_s": 3.713027000427246,
+      "selected_clients": [
+        5
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 6,
+      "accuracy": 0.9084,
+      "loss": 0.2846140999794006,
+      "best_accuracy": 0.9759,
+      "duration_s": 4.7859673500061035,
+      "selected_clients": [
+        3
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 7,
+      "accuracy": 0.869,
+      "loss": 0.476867947435379,
+      "best_accuracy": 0.9759,
+      "duration_s": 4.581750869750977,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 8,
+      "accuracy": 0.9702,
+      "loss": 0.09305993258953095,
+      "best_accuracy": 0.9759,
+      "duration_s": 3.7667555809020996,
+      "selected_clients": [
+        9
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 9,
+      "accuracy": 0.9755,
+      "loss": 0.06917581171356142,
+      "best_accuracy": 0.9759,
+      "duration_s": 4.9664740562438965,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 10,
+      "accuracy": 0.9509,
+      "loss": 0.14204341084957123,
+      "best_accuracy": 0.9759,
+      "duration_s": 7.329347848892212,
+      "selected_clients": [
+        7
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 11,
+      "accuracy": 0.9794,
+      "loss": 0.05756740090250969,
+      "best_accuracy": 0.9794,
+      "duration_s": 5.006891489028931,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 12,
+      "accuracy": 0.9699,
+      "loss": 0.09586276266649366,
+      "best_accuracy": 0.9794,
+      "duration_s": 4.779247283935547,
+      "selected_clients": [
+        2
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 13,
+      "accuracy": 0.9789,
+      "loss": 0.061694332075864076,
+      "best_accuracy": 0.9794,
+      "duration_s": 4.979049205780029,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 14,
+      "accuracy": 0.9658,
+      "loss": 0.11638264527916908,
+      "best_accuracy": 0.9794,
+      "duration_s": 4.568333864212036,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 15,
+      "accuracy": 0.9706,
+      "loss": 0.09020404288768769,
+      "best_accuracy": 0.9794,
+      "duration_s": 5.996021747589111,
+      "selected_clients": [
+        4
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 16,
+      "accuracy": 0.9841,
+      "loss": 0.050570628386363385,
+      "best_accuracy": 0.9841,
+      "duration_s": 4.968971014022827,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 17,
+      "accuracy": 0.9867,
+      "loss": 0.04253475295323879,
+      "best_accuracy": 0.9867,
+      "duration_s": 3.6656312942504883,
+      "selected_clients": [
+        5
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 18,
+      "accuracy": 0.9727,
+      "loss": 0.08410277599096298,
+      "best_accuracy": 0.9867,
+      "duration_s": 7.299130201339722,
+      "selected_clients": [
+        7
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 19,
+      "accuracy": 0.9877,
+      "loss": 0.03972301184982061,
+      "best_accuracy": 0.9877,
+      "duration_s": 3.8654212951660156,
+      "selected_clients": [
+        9
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 20,
+      "accuracy": 0.9879,
+      "loss": 0.03968713625371456,
+      "best_accuracy": 0.9879,
+      "duration_s": 3.7334513664245605,
+      "selected_clients": [
+        9
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 21,
+      "accuracy": 0.9885,
+      "loss": 0.03524663970582187,
+      "best_accuracy": 0.9885,
+      "duration_s": 3.5995306968688965,
+      "selected_clients": [
+        5
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 22,
+      "accuracy": 0.9785,
+      "loss": 0.061756375256180766,
+      "best_accuracy": 0.9885,
+      "duration_s": 4.181340217590332,
+      "selected_clients": [
+        8
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 23,
+      "accuracy": 0.9766,
+      "loss": 0.06722072977423668,
+      "best_accuracy": 0.9885,
+      "duration_s": 4.101623296737671,
+      "selected_clients": [
+        8
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 24,
+      "accuracy": 0.9883,
+      "loss": 0.03848285274207592,
+      "best_accuracy": 0.9885,
+      "duration_s": 3.782435178756714,
+      "selected_clients": [
+        9
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 25,
+      "accuracy": 0.985,
+      "loss": 0.05252829533368349,
+      "best_accuracy": 0.9885,
+      "duration_s": 7.317593574523926,
+      "selected_clients": [
+        7
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 26,
+      "accuracy": 0.9327,
+      "loss": 0.21001460247039794,
+      "best_accuracy": 0.9885,
+      "duration_s": 4.56217360496521,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 27,
+      "accuracy": 0.9879,
+      "loss": 0.03798739453442395,
+      "best_accuracy": 0.9885,
+      "duration_s": 4.983818292617798,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 28,
+      "accuracy": 0.9796,
+      "loss": 0.06415420687720179,
+      "best_accuracy": 0.9885,
+      "duration_s": 4.783396482467651,
+      "selected_clients": [
+        2
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 29,
+      "accuracy": 0.8606,
+      "loss": 0.649735705947876,
+      "best_accuracy": 0.9885,
+      "duration_s": 5.297437906265259,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 30,
+      "accuracy": 0.9858,
+      "loss": 0.047079834444075826,
+      "best_accuracy": 0.9885,
+      "duration_s": 5.917956590652466,
+      "selected_clients": [
+        4
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 31,
+      "accuracy": 0.9905,
+      "loss": 0.028921769178286195,
+      "best_accuracy": 0.9905,
+      "duration_s": 3.6163454055786133,
+      "selected_clients": [
+        5
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 32,
+      "accuracy": 0.9228,
+      "loss": 0.24801111812591553,
+      "best_accuracy": 0.9905,
+      "duration_s": 5.29905104637146,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 33,
+      "accuracy": 0.9615,
+      "loss": 0.11996760265231132,
+      "best_accuracy": 0.9905,
+      "duration_s": 4.564112663269043,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 34,
+      "accuracy": 0.9924,
+      "loss": 0.02283941002190113,
+      "best_accuracy": 0.9924,
+      "duration_s": 3.8024284839630127,
+      "selected_clients": [
+        5
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 35,
+      "accuracy": 0.992,
+      "loss": 0.025281338146328925,
+      "best_accuracy": 0.9924,
+      "duration_s": 3.6475021839141846,
+      "selected_clients": [
+        9
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 36,
+      "accuracy": 0.9919,
+      "loss": 0.02373938222154975,
+      "best_accuracy": 0.9924,
+      "duration_s": 3.6852211952209473,
+      "selected_clients": [
+        5
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 37,
+      "accuracy": 0.9923,
+      "loss": 0.023202069188468157,
+      "best_accuracy": 0.9924,
+      "duration_s": 3.613353729248047,
+      "selected_clients": [
+        5
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 38,
+      "accuracy": 0.9261,
+      "loss": 0.22474999632835388,
+      "best_accuracy": 0.9924,
+      "duration_s": 4.784392833709717,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 39,
+      "accuracy": 0.9897,
+      "loss": 0.031116513584554195,
+      "best_accuracy": 0.9924,
+      "duration_s": 5.163188695907593,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 40,
+      "accuracy": 0.9886,
+      "loss": 0.03723405532054603,
+      "best_accuracy": 0.9924,
+      "duration_s": 7.26804256439209,
+      "selected_clients": [
+        7
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 41,
+      "accuracy": 0.9841,
+      "loss": 0.05063645367771387,
+      "best_accuracy": 0.9924,
+      "duration_s": 4.730874061584473,
+      "selected_clients": [
+        3
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 42,
+      "accuracy": 0.9887,
+      "loss": 0.03921820162683726,
+      "best_accuracy": 0.9924,
+      "duration_s": 4.800913572311401,
+      "selected_clients": [
+        2
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 43,
+      "accuracy": 0.9906,
+      "loss": 0.033078661438822744,
+      "best_accuracy": 0.9924,
+      "duration_s": 4.099878311157227,
+      "selected_clients": [
+        8
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 44,
+      "accuracy": 0.9918,
+      "loss": 0.026690387439541517,
+      "best_accuracy": 0.9924,
+      "duration_s": 7.2318315505981445,
+      "selected_clients": [
+        7
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 45,
+      "accuracy": 0.9903,
+      "loss": 0.03331111877039075,
+      "best_accuracy": 0.9924,
+      "duration_s": 4.815908670425415,
+      "selected_clients": [
+        2
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 46,
+      "accuracy": 0.9915,
+      "loss": 0.02793616803660989,
+      "best_accuracy": 0.9924,
+      "duration_s": 5.033206224441528,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 47,
+      "accuracy": 0.9916,
+      "loss": 0.026730831952393053,
+      "best_accuracy": 0.9924,
+      "duration_s": 3.615413188934326,
+      "selected_clients": [
+        5
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 48,
+      "accuracy": 0.9662,
+      "loss": 0.10651092884540558,
+      "best_accuracy": 0.9924,
+      "duration_s": 4.616657257080078,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 49,
+      "accuracy": 0.9916,
+      "loss": 0.026387173121608792,
+      "best_accuracy": 0.9924,
+      "duration_s": 5.008267402648926,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 50,
+      "accuracy": 0.9119,
+      "loss": 0.2750528240203857,
+      "best_accuracy": 0.9924,
+      "duration_s": 5.390082836151123,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 51,
+      "accuracy": 0.9109,
+      "loss": 0.2781131677150726,
+      "best_accuracy": 0.9924,
+      "duration_s": 5.433074235916138,
+      "selected_clients": [
+        1
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 52,
+      "accuracy": 0.99,
+      "loss": 0.030865313627943397,
+      "best_accuracy": 0.9924,
+      "duration_s": 4.922285556793213,
+      "selected_clients": [
+        0
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 53,
+      "accuracy": 0.9399,
+      "loss": 0.18028525798320771,
+      "best_accuracy": 0.9924,
+      "duration_s": 4.657297372817993,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 54,
+      "accuracy": 0.9536,
+      "loss": 0.1452792623758316,
+      "best_accuracy": 0.9924,
+      "duration_s": 5.385273694992065,
+      "selected_clients": [
+        6
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        0.75
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 55,
+      "accuracy": 0.9913,
+      "loss": 0.025932785633392633,
+      "best_accuracy": 0.9924,
+      "duration_s": 4.816262483596802,
+      "selected_clients": [
+        5
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 56,
+      "accuracy": 0.9899,
+      "loss": 0.03113510951064527,
+      "best_accuracy": 0.9924,
+      "duration_s": 7.332046985626221,
+      "selected_clients": [
+        7
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 57,
+      "accuracy": 0.9904,
+      "loss": 0.029186697535961866,
+      "best_accuracy": 0.9924,
+      "duration_s": 4.049319505691528,
+      "selected_clients": [
+        8
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 58,
+      "accuracy": 0.9907,
+      "loss": 0.026544747374439612,
+      "best_accuracy": 0.9924,
+      "duration_s": 3.582953929901123,
+      "selected_clients": [
+        5
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    },
+    {
+      "round": 59,
+      "accuracy": 0.9854,
+      "loss": 0.04862734531648457,
+      "best_accuracy": 0.9924,
+      "duration_s": 4.732083320617676,
+      "selected_clients": [
+        2
+      ],
+      "num_updates": 1,
+      "width_ratios": [
+        1.0
+      ],
+      "action": "SCHEDULED",
+      "avg_carbon_intensity_raw": 141.4,
+      "avg_carbon_intensity_norm": 0.21753846153846151
+    }
+  ],
+  "energy": {
+    "experiment_name": "c_cama_only_mnist_seed123",
+    "config_name": "cama",
+    "seed": 123,
+    "total_energy_kwh": 0.0032021188728584807,
+    "total_carbon_gco2": 0.452779608622189,
+    "total_duration_s": 170.43129014968872,
+    "avg_carbon_intensity": 141.39999999999984,
+    "num_rounds_tracked": 60,
+    "caapkwh": 240.78981156364975
+  },
+  "energy_per_round": [
+    {
+      "round": 0,
+      "energy_kwh": 4.3738467825783626e-05,
+      "duration_s": 3.149169683456421,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.006184619350565805
+    },
+    {
+      "round": 1,
+      "energy_kwh": 3.553299771414863e-05,
+      "duration_s": 2.558375835418701,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.005024365876780616
+    },
+    {
+      "round": 2,
+      "energy_kwh": 4.1648623016145494e-05,
+      "duration_s": 2.9987008571624756,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.005889115294482973
+    },
+    {
+      "round": 3,
+      "energy_kwh": 8.902008167672928e-05,
+      "duration_s": 2.1316397190093994,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.01258743954908952
+    },
+    {
+      "round": 4,
+      "energy_kwh": 4.1651633050706655e-05,
+      "duration_s": 2.998917579650879,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.005889540913369921
+    },
+    {
+      "round": 5,
+      "energy_kwh": 2.3455874787436592e-05,
+      "duration_s": 1.6888229846954346,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.0033166606949435345
+    },
+    {
+      "round": 6,
+      "energy_kwh": 0.0001290322772162542,
+      "duration_s": 2.8185431957244873,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.018245163998378344
+    },
+    {
+      "round": 7,
+      "energy_kwh": 3.5671912961535985e-05,
+      "duration_s": 2.568377733230591,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.005044008492761189
+    },
+    {
+      "round": 8,
+      "energy_kwh": 2.4993591838412814e-05,
+      "duration_s": 1.7995386123657227,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.003534093885951572
+    },
+    {
+      "round": 9,
+      "energy_kwh": 4.142566853099399e-05,
+      "duration_s": 2.9826481342315674,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.00585758953028255
+    },
+    {
+      "round": 10,
+      "energy_kwh": 7.44163691997528e-05,
+      "duration_s": 5.357978582382202,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.010522474604845046
+    },
+    {
+      "round": 11,
+      "energy_kwh": 4.189098874727885e-05,
+      "duration_s": 3.016151189804077,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.00592338580886523
+    },
+    {
+      "round": 12,
+      "energy_kwh": 0.0001332093715778029,
+      "duration_s": 2.851259708404541,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.01883580514110133
+    },
+    {
+      "round": 13,
+      "energy_kwh": 4.166435533099704e-05,
+      "duration_s": 2.999833583831787,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.005891339843802982
+    },
+    {
+      "round": 14,
+      "energy_kwh": 3.5428692897160845e-05,
+      "duration_s": 2.550865888595581,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.005009617175658543
+    },
+    {
+      "round": 15,
+      "energy_kwh": 0.00013207991321966483,
+      "duration_s": 4.0108866691589355,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.01867609972926061
+    },
+    {
+      "round": 16,
+      "energy_kwh": 4.167297813627455e-05,
+      "duration_s": 3.0004544258117676,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.005892559108469222
+    },
+    {
+      "round": 17,
+      "energy_kwh": 2.3591336276796128e-05,
+      "duration_s": 1.6985762119293213,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.0033358149495389725
+    },
+    {
+      "round": 18,
+      "energy_kwh": 0.00013252263096392373,
+      "duration_s": 5.3152337074279785,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.018738700018298818
+    },
+    {
+      "round": 19,
+      "energy_kwh": 2.499067121081882e-05,
+      "duration_s": 1.799328327178955,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.0035336809092097817
+    },
+    {
+      "round": 20,
+      "energy_kwh": 2.4762835767534045e-05,
+      "duration_s": 1.7829241752624512,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.003501464977529314
+    },
+    {
+      "round": 21,
+      "energy_kwh": 2.291033665339152e-05,
+      "duration_s": 1.6495442390441895,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.0032395216027895613
+    },
+    {
+      "round": 22,
+      "energy_kwh": 3.033313486311171e-05,
+      "duration_s": 2.183985710144043,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.004289105269643996
+    },
+    {
+      "round": 23,
+      "energy_kwh": 2.9645585351520115e-05,
+      "duration_s": 2.1344821453094482,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.0041918857687049445
+    },
+    {
+      "round": 24,
+      "energy_kwh": 2.5195820464028252e-05,
+      "duration_s": 1.8140990734100342,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.003562689013613595
+    },
+    {
+      "round": 25,
+      "energy_kwh": 0.00013205923744947611,
+      "duration_s": 5.360629081726074,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.018673176175355924
+    },
+    {
+      "round": 26,
+      "energy_kwh": 3.561035792032878e-05,
+      "duration_s": 2.563945770263672,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.005035304609934489
+    },
+    {
+      "round": 27,
+      "energy_kwh": 4.167490866449144e-05,
+      "duration_s": 3.000593423843384,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.0058928320851590905
+    },
+    {
+      "round": 28,
+      "energy_kwh": 0.00013278964623770389,
+      "duration_s": 2.8166866302490234,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.01877645597801133
+    },
+    {
+      "round": 29,
+      "energy_kwh": 4.558914237552219e-05,
+      "duration_s": 3.2824182510375977,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.006446304731898838
+    },
+    {
+      "round": 30,
+      "energy_kwh": 5.460272232691447e-05,
+      "duration_s": 3.931396007537842,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.007720824937025706
+    },
+    {
+      "round": 31,
+      "energy_kwh": 2.3598945803112454e-05,
+      "duration_s": 1.6991240978240967,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.003336890936560101
+    },
+    {
+      "round": 32,
+      "energy_kwh": 4.581854740778605e-05,
+      "duration_s": 3.2989354133605957,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.006478742603460948
+    },
+    {
+      "round": 33,
+      "energy_kwh": 3.541321886910332e-05,
+      "duration_s": 2.5497517585754395,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.00500742914809121
+    },
+    {
+      "round": 34,
+      "energy_kwh": 0.00013081250370380925,
+      "duration_s": 1.8494699001312256,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.018496888023718627
+    },
+    {
+      "round": 35,
+      "energy_kwh": 2.3973332511054144e-05,
+      "duration_s": 1.7260799407958984,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.0033898292170630564
+    },
+    {
+      "round": 36,
+      "energy_kwh": 2.3804048697153726e-05,
+      "duration_s": 1.7138915061950684,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.003365892485777537
+    },
+    {
+      "round": 37,
+      "energy_kwh": 2.289938595559862e-05,
+      "duration_s": 1.6487557888031006,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.003237973174121645
+    },
+    {
+      "round": 38,
+      "energy_kwh": 0.00013148883982236088,
+      "duration_s": 2.715170383453369,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.01859252195088183
+    },
+    {
+      "round": 39,
+      "energy_kwh": 4.439718193478054e-05,
+      "duration_s": 3.196597099304199,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.006277761525577969
+    },
+    {
+      "round": 40,
+      "energy_kwh": 7.334898246659173e-05,
+      "duration_s": 5.2811267375946045,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.01037154612077607
+    },
+    {
+      "round": 41,
+      "energy_kwh": 3.864498602019416e-05,
+      "duration_s": 2.7824389934539795,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.005464401023255455
+    },
+    {
+      "round": 42,
+      "energy_kwh": 3.9141366879145306e-05,
+      "duration_s": 2.818178415298462,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.0055345892767111465
+    },
+    {
+      "round": 43,
+      "energy_kwh": 2.985702289475335e-05,
+      "duration_s": 2.149705648422241,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.004221783037318124
+    },
+    {
+      "round": 44,
+      "energy_kwh": 0.00013474312980177295,
+      "duration_s": 5.282030820846558,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.019052678553970696
+    },
+    {
+      "round": 45,
+      "energy_kwh": 3.929465346866184e-05,
+      "duration_s": 2.8292150497436523,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.005556264000468784
+    },
+    {
+      "round": 46,
+      "energy_kwh": 4.2594055334726966e-05,
+      "duration_s": 3.066771984100342,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.006022799424330393
+    },
+    {
+      "round": 47,
+      "energy_kwh": 2.3134897152582804e-05,
+      "duration_s": 1.665712594985962,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.0032712744573752087
+    },
+    {
+      "round": 48,
+      "energy_kwh": 3.6104652616712785e-05,
+      "duration_s": 2.5995349884033203,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.005105197880003188
+    },
+    {
+      "round": 49,
+      "energy_kwh": 4.190021091037326e-05,
+      "duration_s": 3.016815185546875,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.005924689822726779
+    },
+    {
+      "round": 50,
+      "energy_kwh": 9.204419354002288e-05,
+      "duration_s": 3.3529129028320312,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.013015048966559235
+    },
+    {
+      "round": 51,
+      "energy_kwh": 4.752512772878011e-05,
+      "duration_s": 3.421809196472168,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.006720053060849508
+    },
+    {
+      "round": 52,
+      "energy_kwh": 4.07227012846205e-05,
+      "duration_s": 2.932034492492676,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.005758189961645338
+    },
+    {
+      "round": 53,
+      "energy_kwh": 3.622118631998698e-05,
+      "duration_s": 2.6079254150390625,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.0051216757456461585
+    },
+    {
+      "round": 54,
+      "energy_kwh": 3.752438889609443e-05,
+      "duration_s": 2.701756000518799,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.005305948589907752
+    },
+    {
+      "round": 55,
+      "energy_kwh": 3.8792202870051064e-05,
+      "duration_s": 2.7930386066436768,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.005485217485825221
+    },
+    {
+      "round": 56,
+      "energy_kwh": 7.52187536822425e-05,
+      "duration_s": 5.41575026512146,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.010635931770669089
+    },
+    {
+      "round": 57,
+      "energy_kwh": 2.915640672047933e-05,
+      "duration_s": 2.0992612838745117,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.004122715910275777
+    },
+    {
+      "round": 58,
+      "energy_kwh": 2.2682524389690823e-05,
+      "duration_s": 1.6331417560577393,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.0032073089487022824
+    },
+    {
+      "round": 59,
+      "energy_kwh": 3.8449260923597545e-05,
+      "duration_s": 2.7683467864990234,
+      "carbon_intensity_gco2_kwh": 141.4,
+      "carbon_emissions_gco2": 0.005436725494596693
+    }
+  ]
+}
